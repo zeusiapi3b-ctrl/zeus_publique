@@ -22,11 +22,11 @@ a{color:#1565c0}
 </style>
 </head>
 <body>
-<div class="banniere">Version publique du rapport du projet Zeus. Toutes les informations sensibles (adresses e-mail, adresses IP internes, mots de passe) ont été caviardées. Page HTML autonome : aucun script externe requis.</div>
-<div style="border: 4px double #1e5aa8; border-radius: 8px; padding: 30px 40px; background: linear-gradient(180deg, #eaf2fd 0%, #d6e6fb 50%, #c2d9f8 100%); text-align: center; margin: 25px 0; box-shadow: 0 4px 15px rgba(30, 90, 168, 0.3);">
-  <h1 style="font-family: 'Cinzel', 'Times New Roman', serif; color: #0b3d91; margin: 0; font-size: 3.5em; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; text-shadow: 2px 2px 0 #90caf9, 4px 4px 6px rgba(11,61,145,0.25);">Zeus</h1>
-  <div style="width: 60%; height: 2px; background: linear-gradient(90deg, transparent, #1e5aa8, transparent); margin: 15px auto;"></div>
-  <p style="font-family: 'Cinzel', 'Times New Roman', serif; color: #1e5aa8; font-size: 1.2em; margin: 0; letter-spacing: 0.08em;">Robot autonome open-source à base de Raspberry Pi</p>
+<div class="banniere">Version publique du rapport du projet Zeus. Toutes les informations sensibles (adresses e-mail, adresses IP internes, mots de passe) ont été caviardées. Page HTML autonome : aucun script externe requis. Les images du rapport ne sont pas incluses dans cette version publique.</div>
+<div style="border: 4px double #8b6914; border-radius: 8px; padding: 30px 40px; background: linear-gradient(180deg, #f5f0e1 0%, #e8dcc0 50%, #d4c5a0 100%); text-align: center; margin: 25px 0; box-shadow: 0 4px 15px rgba(139, 105, 20, 0.3);">
+  <h1 style="font-family: 'Cinzel', 'Times New Roman', serif; color: #5c4400; margin: 0; font-size: 3.5em; font-weight: 900; letter-spacing: 0.15em; text-transform: uppercase; text-shadow: 2px 2px 0 #c9b037, 4px 4px 6px rgba(0,0,0,0.2);">Zeus</h1>
+  <div style="width: 60%; height: 2px; background: linear-gradient(90deg, transparent, #8b6914, transparent); margin: 15px auto;"></div>
+  <p style="font-family: 'Cinzel', 'Times New Roman', serif; color: #6b5300; font-size: 1.2em; margin: 0; letter-spacing: 0.08em;">Robot autonome open-source à base de Raspberry Pi</p>
 </div>
 <p>Ce document présente une analyse approfondie de la conception et du développement d'un robot autonome, dénommé Zeus, conçu pour naviguer et interagir au sein d'un environnement domestique. Il expose la conception matérielle et logicielle du système, en détaille les fonctionnalités et donne les perspectives d'amélioration envisagées. Les données utiles et codes seront toutes stockées sur Google Drive et sur GitHub de Zeus.</p>
 <h2>Introduction</h2>
@@ -46,26 +46,26 @@ a{color:#1565c0}
 <li>Le choix d'une plateforme bénéficiant d'un vaste écosystème d'extensions matérielles, notamment sous la forme de cartes d'extension appelées HAT, a permis d'exploiter cette richesse en retenant le <strong>Grove Base HAT</strong>, carte présentant des connecteurs normalisés qui rendent la partie électronique particulièrement simple, sans soudure, et directement compatible avec les modules du système Grove. Une bibliothèque Python dédiée permet de piloter ces modules, ce qui évite de recourir à des langages tels que C++, Arduino ou Java.</li>
 <li>L'utilisation du langage de programmation <strong>Python</strong>, simple à prendre en main et largement documenté, permet de piloter l'ensemble du robot, c'est-à-dire le monitoring, les capteurs et les actionneurs, et de développer les algorithmes de navigation.</li>
 <li>L'utilisation d'une machine distante, Keraunos, qui n'héberge qu'Ollama (conteneur Docker joignable uniquement par SSH) : Ollama fournit toutes les capacités d'IA, conversation de décision, reconnaissance de photos (modèles de vision), transcription vocale (Whisper), aide au SLAM, etc. C'est ce cerveau qui pilote la navigation autonome : à partir des distances ultrasoniques, il choisit une action (avancer, pivoter à gauche ou à droite, corriger la trajectoire, s'arrêter) que le robot applique immédiatement, l'odométrie et le SLAM restant assurés côté embarqué.</li>
-<li>La fabrication numérique de la structure physique est réalisée par impression undefinedD. Cette technologie permet de concevoir des pièces sur mesure, adaptées précisément aux besoins du robot. Elle offre une grande liberté de forme pour le châssis, les supports de capteurs et les boîtiers électroniques. Les modèles sont conçus en CAO, puis exportés au format STL avant d'être imprimés en filament plastique. Cette approche itérative facilite les essais successifs : chaque prototype peut être testé, modifié puis réimprimé, afin d'améliorer progressivement la robustesse, l'encombrement et l'intégration des composants du robot.</li>
+<li>La fabrication numérique de la structure physique est réalisée par impression 3D. Cette technologie permet de concevoir des pièces sur mesure, adaptées précisément aux besoins du robot. Elle offre une grande liberté de forme pour le châssis, les supports de capteurs et les boîtiers électroniques. Les modèles sont conçus en CAO, puis exportés au format STL avant d'être imprimés en filament plastique. Cette approche itérative facilite les essais successifs : chaque prototype peut être testé, modifié puis réimprimé, afin d'améliorer progressivement la robustesse, l'encombrement et l'intégration des composants du robot.</li>
 </ul>
 <p>Une approche progressive et incrémentale, fondée sur la réalisation de tests réguliers à chaque étape du développement, afin de valider individuellement chaque fonctionnalité avant de l'intégrer pleinement au système complet. Il convient toutefois de noter que si chaque fonctionnalité fonctionne de manière isolée, son intégration au sein du système global peut révéler des dysfonctionnements, en raison de conflits logiciels ou matériels entre les différents composants.</p>
 <p>Ce rapport est structuré en plusieurs sections afin d'explorer en détail les aspects techniques et fonctionnels du projet :</p>
 <ul>
 <li>La première section présente l'architecture matérielle et logicielle et les protocoles de communication.</li>
 <li>La deuxième section est consacrée à la gestion des capteurs et des moteurs par l'extension matérielle : le Grove Base HAT.</li>
-<li>La troisième section est consacrée à la conception mécanique, détaillant la structure physique du robot, qui combine des éléments d'électronique traditionnelle, des pièces imprimées en undefinedD compatibles LEGO, notamment le châssis et les supports de capteurs, et une boîte en bois découpée au laser.</li>
+<li>La troisième section est consacrée à la conception mécanique, détaillant la structure physique du robot, qui combine des éléments d'électronique traditionnelle, des pièces imprimées en 3D compatibles LEGO, notamment le châssis et les supports de capteurs, et une boîte en bois découpée au laser.</li>
 <li>La quatrième section traite d'une analyse du système d'alimentation par batteries.</li>
 <li>La cinquième section s'intéresse aux fonctionnalités de haut niveau, notamment la navigation autonome et l'interaction utilisateur via des commandes vocales, ainsi que la reconnaissance visuelle pour l'identification d'objets et de visages et l'intégration de la localisation par l'algorithme SLAM.</li>
 <li>La sixième section décrit le développement d'une application web permettant de visualiser les données des capteurs et des moteurs ainsi que diverses informations, tout en explorant des approches prévues pour une navigation intelligente.</li>
 <li>Enfin, le rapport se termine par une réflexion sur les perspectives d'amélioration, proposant des pistes pour rendre Zeus encore plus performant et autonome.</li>
 </ul>
-<p>Les documents relatifs à ce projet seront stockés sur [adresse e-mail caviardée] et sur le compte GitHub correspondant.</p>
+<p>Les documents relatifs à ce projet seront stockés sur [e-mail caviardé] et sur le compte GitHub correspondant.</p>
 <hr>
-<h2>undefined. Traitement embarqué : Raspberry Pi undefinedB+</h2>
-<p>Zeus adopte une architecture matérielle clé en main, dont la puissance de calcul repose sur le Raspberry Pi undefinedB+.</p>
-<p><em>[Image « Raspberry Pi undefinedB+ » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p>Ce nano-ordinateur, embarqué au sein de Zeus, dispose d'une puissance de calcul suffisante pour accomplir l'ensemble des tâches embarquées. Ses spécifications principales sont les suivantes : un processeur quadricœur, une mémoire vive de undefined Go, un système d'exploitation Raspberry Pi OS largement documenté et maintenu, ainsi qu'une communauté très étendue garantissant un support abondant. Il est doté de toutes les connectiques (undefined prises USB, HDMI, jack audio, Wi-Fi, Bluetooth), ce qui en fait un véritable ordinateur sur lequel il est possible de travailler directement.</p>
-<p>Son connecteur GPIO à undefined broches permet de le connecter aux capteurs et actionneurs. Son prix, d'environ undefined euros, en fait une solution particulièrement abordable.</p>
+<h2>1. Traitement embarqué : Raspberry Pi 3B+</h2>
+<p>Zeus adopte une architecture matérielle clé en main, dont la puissance de calcul repose sur le Raspberry Pi 3B+.</p>
+<p><em>[image « Raspberry Pi 3B+ » non incluse dans la version publique]</em></p>
+<p>Ce nano-ordinateur, embarqué au sein de Zeus, dispose d'une puissance de calcul suffisante pour accomplir l'ensemble des tâches embarquées. Ses spécifications principales sont les suivantes : un processeur quadricœur, une mémoire vive de 1 Go, un système d'exploitation Raspberry Pi OS largement documenté et maintenu, ainsi qu'une communauté très étendue garantissant un support abondant. Il est doté de toutes les connectiques (4 prises USB, HDMI, jack audio, Wi-Fi, Bluetooth), ce qui en fait un véritable ordinateur sur lequel il est possible de travailler directement.</p>
+<p>Son connecteur GPIO à 40 broches permet de le connecter aux capteurs et actionneurs. Son prix, d'environ 40 euros, en fait une solution particulièrement abordable.</p>
 <p>Le Raspberry Pi étant un véritable ordinateur, l'ensemble des algorithmes et des traitements est développé en Python. Ce langage est soutenu par une philosophie privilégiant la lisibilité du code et la simplicité, bénéficie aujourd'hui d'une communauté mondiale particulièrement vaste. Celle-ci produit une documentation abondante, de nombreux tutoriels et des bibliothèques réutilisables, ce qui facilite considérablement le développement et la maintenance du projet.</p>
 <h3>Linux</h3>
 <p>Le Raspberry Pi fonctionne sous un système d'exploitation Linux, en l'occurrence Raspberry Pi OS, une distribution dérivée de Debian spécialement adaptée au matériel du Raspberry Pi. Cette caractéristique constitue un atout majeur, car elle offre la possibilité d'utiliser des bibliothèques et des outils système Linux, qui donnent accès à l'ensemble des fonctionnalités de la machine.</p>
@@ -75,16 +75,16 @@ a{color:#1565c0}
 <p>Zeus peut prendre des décisions simples en exécutant des algorithmes embarqués. Toute l'inférence IA est exécutée sur Keraunos, une autre machine du réseau local qui n'héberge qu'Ollama (conversation de décision, reconnaissance de photos, transcription vocale, aide au SLAM), atteinte uniquement par SSH, aucun port web n'étant exposé. Le paquet keraunos/ du dépôt, côté Raspberry Pi, se contente d'envoyer les données à Keraunos par SSH et d'appliquer les décisions reçues.</p>
 <p>Nous allons créer un environnement virtuel : zeus_env.</p>
 <hr>
-<h2>undefined. Capteurs, moteurs et actionneurs : Grove Base HAT</h2>
+<h2>2. Capteurs, moteurs et actionneurs : Grove Base HAT</h2>
 <p>Une première piste envisagée pour la gestion des capteurs consistait à utiliser un microcontrôleur tel que l'Arduino. Cette solution a toutefois été écartée au profit d'une architecture offrant une compatibilité directe avec les capteurs de la gamme Grove, évitant ainsi de concevoir de l'électronique ou d'écrire du code en C++. Le module GrovePi+, qui standardise leur connexion et permet un pilotage en Python, sans programmation bas niveau ni microcontrôleur externe, a d'abord été envisagé.</p>
-<p>Cependant, une architecture à deux Raspberry Pi a dû être adoptée et développée pour des raisons à la fois matérielles et logicielles. En effet, GrovePi+ imposait Raspbian Buster, sorti en juillet undefined, ses bibliothèques étant devenues obsolètes et incompatibles avec Bullseye, ce qui empêchait un Raspberry Pi unique de gérer simultanément les capteurs et les périphériques avancés que sont le microphone, le haut-parleur et la caméra. Un second Raspberry Pi, baptisé Hercule, était dédié à la gestion des capteurs et des actionneurs via le GrovePi+. Cette contrainte obligeait les deux Raspberry Pi à communiquer en permanence via des protocoles de transfert de données tels que SSH, peu adaptés à un flux continu de données en raison de leur latence et de leur instabilité.</p>
+<p>Cependant, une architecture à deux Raspberry Pi a dû être adoptée et développée pour des raisons à la fois matérielles et logicielles. En effet, GrovePi+ imposait Raspbian Buster, sorti en juillet 2019, ses bibliothèques étant devenues obsolètes et incompatibles avec Bullseye, ce qui empêchait un Raspberry Pi unique de gérer simultanément les capteurs et les périphériques avancés que sont le microphone, le haut-parleur et la caméra. Un second Raspberry Pi, baptisé Hercule, était dédié à la gestion des capteurs et des actionneurs via le GrovePi+. Cette contrainte obligeait les deux Raspberry Pi à communiquer en permanence via des protocoles de transfert de données tels que SSH, peu adaptés à un flux continu de données en raison de leur latence et de leur instabilité.</p>
 <p>Cette contrainte a disparu avec l'arrivée du Grove Base HAT de nouvelle génération : directement supporté par les versions récentes de Raspberry Pi OS, il offre les mêmes ports standardisés sans limitation de version du système. L'architecture peut donc être simplifiée en un Raspberry Pi unique associé au Grove Base HAT.</p>
 <p>Pour la gestion des capteurs et des actionneurs, on utilise le Grove Base HAT, qui est une extension matérielle du Raspberry Pi, permettant de connecter facilement des capteurs et des actionneurs via le système Grove, un écosystème de modules électroniques produits par Seeed Studio. Il simplifie l'utilisation des capteurs en éliminant la nécessité de câbler et souder, grâce à des connecteurs standards. Cette extension sera appelée Hercule.</p>
-<p><em>[Image « Grove Base HAT » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p>Le Grove Base HAT dispose de plusieurs ports numériques, analogiques, IundefinedC, PWM et UART, permettant de brancher directement des modules Grove, tels que des capteurs, des moteurs, des servos, des écrans ou des LED. Les ports numériques, PWM et UART sont reliés directement aux broches GPIO du Raspberry Pi, tandis que les ports analogiques sont traités par un convertisseur analogique-numérique ADSundefined undefined bits embarqué, lui-même connecté au bus IundefinedC. Le Grove Base HAT se connecte directement sur le connecteur GPIO undefined broches du Raspberry Pi et agit comme une carte d'extension qui élargit considérablement ses capacités d'entrée-sortie. Son fonctionnement est assuré nativement par Raspberry Pi OS récent, aucune version spécifique du système n'étant requise.</p>
-<p><em>[Image « Ports du Grove Base HAT » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
+<p><em>[image « Grove Base HAT » non incluse dans la version publique]</em></p>
+<p>Le Grove Base HAT dispose de plusieurs ports numériques, analogiques, I2C, PWM et UART, permettant de brancher directement des modules Grove, tels que des capteurs, des moteurs, des servos, des écrans ou des LED. Les ports numériques, PWM et UART sont reliés directement aux broches GPIO du Raspberry Pi, tandis que les ports analogiques sont traités par un convertisseur analogique-numérique ADS1015 12 bits embarqué, lui-même connecté au bus I2C. Le Grove Base HAT se connecte directement sur le connecteur GPIO 40 broches du Raspberry Pi et agit comme une carte d'extension qui élargit considérablement ses capacités d'entrée-sortie. Son fonctionnement est assuré nativement par Raspberry Pi OS récent, aucune version spécifique du système n'étant requise.</p>
+<p><em>[image « Ports du Grove Base HAT » non incluse dans la version publique]</em></p>
 <h3>Schéma de câblage complet du Grove Base HAT</h3>
-<details><summary>Schéma de câblage complet (source Mermaid)</summary><pre><code class="language-mermaid">---
+<pre><code class="language-mermaid">---
 title: Schéma de câblage Zeus - Grove Base HAT
 ---
 flowchart TB
@@ -100,31 +100,33 @@ flowchart TB
     GPIO --&gt; HAT
 
     subgraph HAT_PORTS["Ports du Grove Base HAT"]
-        D2["D2 (Digital)"]
-        D3["D3 (Digital)"]
-        D4["D4 (Digital)"]
-        D5["D5 (Digital)"]
-        D24["D24 (Digital)"]
+        D5["D5 (Digital) - sonar frontal fixe"]
+        D22["D22 (Digital) - sonar de balayage arrière (dos à dos)"]
+        D24["D24 (Digital) - sonar de balayage avant"]
+        D26["D26 (Digital) - capteur température/humidité DHT"]
+        LIBRES["D16, D18 (libres)"]
         I2C["I2C (Bus 1)"]
-        PWM["PWM (BCM 12)"]
+        PWM["PWM (BCM 12) - servo unique de la tourelle"]
         ANA["A0-A6 (Analogique via ADS1015)"]
     end
 
-    HAT --&gt; D2 &amp; D3 &amp; D4 &amp; D5 &amp; D24 &amp; I2C &amp; PWM &amp; ANA
+    HAT --&gt; D5 &amp; D22 &amp; D24 &amp; D26 &amp; LIBRES &amp; I2C &amp; PWM &amp; ANA
 
-    subgraph CAPTEURS["Capteurs ultrasoniques Grove"]
-        USS_BACK["Ultrasonic Ranger&lt;br/&gt;BACK (arrière)&lt;br/&gt;Port TCP 6001"]
-        USS_LEFT["Ultrasonic Ranger&lt;br/&gt;LEFT (gauche)&lt;br/&gt;Port TCP 6003"]
-        USS_FRONT["Ultrasonic Ranger&lt;br/&gt;FRONT (avant)&lt;br/&gt;Port TCP 6000"]
-        USS_RIGHT["Ultrasonic Ranger&lt;br/&gt;RIGHT (droite)&lt;br/&gt;Port TCP 6002"]
-        USS_SCAN["Ultrasonic Ranger&lt;br/&gt;SCAN (sur servo)&lt;br/&gt;Port TCP 6004"]
+    subgraph CAPTEURS["Capteurs ultrasoniques Grove (3 sonars)"]
+        USS_FRONT["Ultrasonic Ranger&lt;br/&gt;FRONT fixe (sécurité)&lt;br/&gt;D5 - Port TCP 6000"]
+        USS_SCAN["Ultrasonic Ranger&lt;br/&gt;SCAN (sur servo, orienté avant)&lt;br/&gt;D24 - Port TCP 6004"]
+        USS_SCAN2["Ultrasonic Ranger&lt;br/&gt;SCAN2 (sur servo, dos à dos)&lt;br/&gt;D22 - Port TCP 6005"]
     end
 
-    D2 --&gt; USS_BACK
-    D3 --&gt; USS_LEFT
-    D4 --&gt; USS_FRONT
-    D5 --&gt; USS_RIGHT
+    D5 --&gt; USS_FRONT
     D24 --&gt; USS_SCAN
+    D22 --&gt; USS_SCAN2
+
+    subgraph ENVIRONNEMENT["Capteur environnemental"]
+        DHT["DHT11 / DHT22&lt;br/&gt;Température + humidité&lt;br/&gt;D26 - stocké dans SQLite"]
+    end
+
+    D26 --&gt; DHT
 
     subgraph MOTEURS["Motorisation"]
         DRIVER["Driver TB6612FNG&lt;br/&gt;Adresse I2C 0x14&lt;br/&gt;Bus 1"]
@@ -135,16 +137,17 @@ flowchart TB
     end
 
     I2C --&gt; DRIVER
+    I2C --&gt; IMU["MPU-6050 GY-521&lt;br/&gt;Adresse I2C 0x68&lt;br/&gt;Gyroscope + Accéléromètre"]
     DRIVER --&gt; MOTOR_G &amp; MOTOR_D
     MOTOR_G --&gt; ROUE_G
     MOTOR_D --&gt; ROUE_D
 
-    subgraph SERVO["Bras orientable (Scan SLAM)"]
-        SERVO["Servo moteur&lt;br/&gt;PWM 50 Hz&lt;br/&gt;0-180 degrés"]
+    subgraph SERVO["Tourelle orientable (1 servo unique)"]
+        SERVO["Servo moteur unique&lt;br/&gt;PWM 50 Hz, BCM 12&lt;br/&gt;0-180 degrés&lt;br/&gt;balayage 0-180 = couverture 360 deg"]
     end
 
     PWM --&gt; SERVO
-    SERVO -.-&gt; USS_SCAN
+    SERVO -.-&gt; USS_SCAN &amp; USS_SCAN2
 
     subgraph PERIPH["Périphériques directs Raspberry Pi"]
         MICRO["Microphone USB&lt;br/&gt;(reconnaissance vocale Vosk)"]
@@ -159,8 +162,8 @@ flowchart TB
     ALIM --&gt; BATTERIE
 
     subgraph RESEAU["Communication"]
-        SSH["SSH vers Keraunos&lt;br/&gt;[IP interne caviardée]&lt;br/&gt;(décisions IA Ollama)"]
-        WEB["Serveur web Dash&lt;br/&gt;Port 8080&lt;br/&gt;(dashboard capteurs)"]
+        SSH["SSH vers Keraunos&lt;br/&gt;[IP caviardée]&lt;br/&gt;(décisions IA Ollama)"]
+        WEB["Interface web&lt;br/&gt;Port 8080&lt;br/&gt;radar 360° + PiCam (web/server.py)"]
         STREAM["Flux vidéo MJPEG&lt;br/&gt;Port 8000"]
     end
 
@@ -170,35 +173,55 @@ flowchart TB
     style RPI fill:#c5e0b4,stroke:#6aa84f,stroke-width:2px
     style CAPTEURS fill:#d0e0f0,stroke:#4a86c8,stroke-width:2px
     style MOTEURS fill:#f4cccc,stroke:#cc4125,stroke-width:2px
+    style IMU_BLOCK fill:#d0e0f0,stroke:#4a86c8,stroke-width:2px
     style SERVO fill:#fff2cc,stroke:#e69138,stroke-width:2px
     style PERIPH fill:#d9d2e9,stroke:#674ea7,stroke-width:2px
-    style RESEAU fill:#e2e2e2,stroke:#666666,stroke-width:2px</code></pre></details>
-<p>La bibliothèque Python officielle du Grove Base HAT est grove.py, maintenue par Seeed Studio : <a href="https://github.com/Seeed-Studio/grove.py">https://github.com/Seeed-Studio/grove.py</a></p>
-<p>Elle s'installe par clonage du dépôt sur le Raspberry Pi, puis expose à la fois des commandes en ligne, par exemple <code>grove_ultrasonic_ranger undefined undefined</code>, et des classes Python, notamment la classe ADC pour lire les ports analogiques Aundefined à Aundefined.</p>
-<h3>undefined.undefined Détection d'obstacles : capteurs ultrasoniques Grove</h3>
-<p>Zeus est équipé de quatre capteurs ultrasoniques placés à l'avant, l'arrière, à gauche et à droite du robot. Ils sont chargés de percevoir l'environnement proche du robot.</p>
-<p><em>[Image « Capteur ultrasonique Grove » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p>L'Ultrasonic Ranger est un module de mesure de distance sans contact qui fonctionne à undefined kHz. Lorsqu'on fournit un signal de déclenchement d'impulsion avec plus de undefined µs via la broche de signal, le Grove Ultrasonic Ranger émet undefined cycles de niveau de undefined kHz et détecte l'écho. La largeur d'impulsion du signal d'écho est proportionnelle à la distance mesurée. Formule : Distance = temps de pointe du signal d'écho × Vitesse du son (undefined m/s) / undefined. Le signal de déclenchement et d'écho partagent undefined broche.</p>
-<table><thead><tr><th>Paramètre</th><th>Valeur/Plage</th></tr></thead><tbody><tr><td>Tension de fonctionnement</td><td>undefined.undefined~undefined.undefinedV</td></tr><tr><td>Courant de fonctionnement</td><td>undefinedmA</td></tr><tr><td>Fréquence ultrasonique</td><td>undefinedkHz</td></tr><tr><td>Plage de mesure</td><td>undefined-undefinedcm</td></tr><tr><td>Résolution</td><td>undefinedcm</td></tr><tr><td>Sortie</td><td>PWM</td></tr><tr><td>Dimensions</td><td>undefinedmm × undefinedmm × undefinedmm</td></tr><tr><td>Poids</td><td>undefinedg</td></tr><tr><td>Angle de mesure</td><td>undefined degrés</td></tr><tr><td>Température de fonctionnement</td><td>-undefined~undefined degrés C</td></tr></tbody></table>
-<p>Les capteurs Grove Ultrasonic mesurent les distances aux obstacles environnants en utilisant le principe de l'écholocation basé sur les ondes sonores. Ils émettent une impulsion sonore sous forme d'onde ultrasonique à une fréquence élevée, généralement inaudible pour l'oreille humaine. Cette onde se propage dans l'air jusqu'à ce qu'elle rencontre un obstacle, où elle est réfléchie sous forme d'écho. Le capteur mesure alors le temps écoulé entre l'émission de l'onde et la réception de l'écho. Connaissant la vitesse de propagation du son dans l'air (environ undefined m/s à undefined°C), le microcontrôleur intégré au capteur calcule la distance. La division par undefined est nécessaire car le temps mesuré correspond à un aller-retour de l'onde.</p>
+    style RESEAU fill:#e2e2e2,stroke:#666666,stroke-width:2px</code></pre>
+<p>La bibliothèque Python officielle du Grove Base HAT est grove.py, maintenue par Seeed Studio : https://github.com/Seeed-Studio/grove.py</p>
+<p>Elle s'installe par clonage du dépôt sur le Raspberry Pi, puis expose à la fois des commandes en ligne, par exemple <code>grove_ultrasonic_ranger 5 6</code>, et des classes Python, notamment la classe ADC pour lire les ports analogiques A0 à A6.</p>
+<h3>2.1 Détection d'obstacles : capteurs ultrasoniques Grove</h3>
+<p>Zeus est équipé de trois capteurs ultrasoniques : un sonar frontal fixe (front_range, D5, sécurité) et deux sonars de balayage (scan_range sur D24 et scan2_range sur D22) montés dos à dos sur la tourelle servo, ce qui assure une couverture complète à 360 degrés avec un seul balayage de 0 à 180 degrés. Ils sont chargés de percevoir l'environnement proche du robot.</p>
+<p><em>[image « Capteur ultrasonique Grove » non incluse dans la version publique]</em></p>
+<p>L'Ultrasonic Ranger est un module de mesure de distance sans contact qui fonctionne à 40 kHz. Lorsqu'on fournit un signal de déclenchement d'impulsion avec plus de 10 µs via la broche de signal, le Grove Ultrasonic Ranger émet 8 cycles de niveau de 40 kHz et détecte l'écho. La largeur d'impulsion du signal d'écho est proportionnelle à la distance mesurée. Formule : Distance = temps de pointe du signal d'écho × Vitesse du son (340 m/s) / 2. Le signal de déclenchement et d'écho partagent 1 broche.</p>
+<table>
+<thead><tr><th>Paramètre</th><th>Valeur/Plage</th></tr></thead>
+<tbody>
+<tr><td>Tension de fonctionnement</td><td>3.2~5.2V</td></tr>
+<tr><td>Courant de fonctionnement</td><td>8mA</td></tr>
+<tr><td>Fréquence ultrasonique</td><td>40kHz</td></tr>
+<tr><td>Plage de mesure</td><td>2-350cm</td></tr>
+<tr><td>Résolution</td><td>1cm</td></tr>
+<tr><td>Sortie</td><td>PWM</td></tr>
+<tr><td>Dimensions</td><td>50mm × 25mm × 16mm</td></tr>
+<tr><td>Poids</td><td>13g</td></tr>
+<tr><td>Angle de mesure</td><td>15 degrés</td></tr>
+<tr><td>Température de fonctionnement</td><td>-10~60 degrés C</td></tr>
+</tbody></table>
+<p>Les capteurs Grove Ultrasonic mesurent les distances aux obstacles environnants en utilisant le principe de l'écholocation basé sur les ondes sonores. Ils émettent une impulsion sonore sous forme d'onde ultrasonique à une fréquence élevée, généralement inaudible pour l'oreille humaine. Cette onde se propage dans l'air jusqu'à ce qu'elle rencontre un obstacle, où elle est réfléchie sous forme d'écho. Le capteur mesure alors le temps écoulé entre l'émission de l'onde et la réception de l'écho. Connaissant la vitesse de propagation du son dans l'air (environ 343 m/s à 20°C), le microcontrôleur intégré au capteur calcule la distance. La division par 2 est nécessaire car le temps mesuré correspond à un aller-retour de l'onde.</p>
 <p>Ils permettent à Zeus de détecter les objets autour de lui, d'éviter les collisions et de naviguer en toute sécurité.</p>
 <p>Configuration des ports digitaux du Grove Base HAT et ports web associés :</p>
-<table><thead><tr><th>Capteur</th><th>Port digital (Grove)</th><th>Port web</th></tr></thead><tbody><tr><td>front_range</td><td>undefined</td><td>undefined</td></tr><tr><td>back_range</td><td>undefined</td><td>undefined</td></tr><tr><td>left_range</td><td>undefined</td><td>undefined</td></tr><tr><td>right_range</td><td>undefined</td><td>undefined</td></tr></tbody></table>
-<p>En lançant la commande Python de l'environnement général : <code>pythonundefined ultrasonic.py Dundefined</code>. On peut instancier plusieurs capteurs avec des broches différentes (Dundefined, Dundefined, Dundefined, Dundefined) pour les quatre capteurs.</p>
+<table>
+<thead><tr><th>Capteur</th><th>Port digital (Grove)</th><th>Port web</th></tr></thead>
+<tbody>
+<tr><td>front_range (fixe, sécurité)</td><td>D5</td><td>6000</td></tr>
+<tr><td>scan_range (sur servo, orienté avant)</td><td>D24</td><td>6004</td></tr>
+<tr><td>scan2_range (sur servo, dos à dos)</td><td>D22</td><td>6005</td></tr>
+</tbody></table>
+<p>En lançant la commande Python de l'environnement général : <code>python3 ultrasonic.py D5</code>. On peut instancier plusieurs capteurs avec des broches différentes (D5, D24, D22) pour les trois capteurs.</p>
 <p>Chaque mesure est associée à un horodatage précis avant copie dans le fichier de données au format JSON : <code>/home/pi/zeus/ultrasonic.json</code>, sous la forme :</p>
-<pre><code class="language-json">{"timestamp": 1771536072.27332, "sensors": {"left": 493, "right": 8, "front": 502, "back": 78}}</code></pre>
+<pre><code class="language-json">{"timestamp": 1771536072.27332, "sensors": {"front": 502, "scan": 120, "scan2": 78}}</code></pre>
 <p>Ce fichier est ensuite synchronisé avec le répertoire de Zeus : <code>/home/zeus/share_files/hercule/ultrasonic_state.json</code>.</p>
-<h3>undefined.undefined Motorisation : moteurs CC et driver TBundefinedFNG</h3>
-<p>Zeus est doté de deux moteurs à courant continu (CC) pilotés par une carte de pilotage TBundefinedFNG, connectée au Grove Base HAT.</p>
-<p><em>[Image « Roue et pneu » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p><em>[Image « Moteur CC » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
+<h3>2.2 Motorisation : moteurs CC et driver TB6612FNG</h3>
+<p>Zeus est doté de deux moteurs à courant continu (CC) pilotés par une carte de pilotage TB6612FNG, connectée au Grove Base HAT.</p>
+<p><em>[image « Roue et pneu » non incluse dans la version publique]</em></p>
+<p><em>[image « Moteur CC » non incluse dans la version publique]</em></p>
 <p>Cette carte est spécialement conçue pour gérer des moteurs de manière efficace, offrant un contrôle précis de la vitesse et de la direction grâce à ses canaux dédiés pour les signaux de commande et les sorties motorisées. Les commandes de mouvement sont générées par Zeus, qui calcule les trajectoires et stratégies de navigation en fonction des données des capteurs.</p>
-<p><em>[Image « Carte de pilotage moteur » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p><em>[Image « Carte pilote undefined » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p>La carte TBundefinedFNG permet de réguler indépendamment chaque moteur pour garantir une manœuvrabilité optimale, de fournir une puissance stable grâce à sa capacité de pilotage jusqu'à undefined,undefined A par canal, et de réduire les pertes énergétiques et la surchauffe grâce à sa conception intégrée.</p>
+<p><em>[image « Carte de pilotage moteur » non incluse dans la version publique]</em></p>
+<p><em>[image « Carte pilote 2 » non incluse dans la version publique]</em></p>
+<p>La carte TB6612FNG permet de réguler indépendamment chaque moteur pour garantir une manœuvrabilité optimale, de fournir une puissance stable grâce à sa capacité de pilotage jusqu'à 1,2 A par canal, et de réduire les pertes énergétiques et la surchauffe grâce à sa conception intégrée.</p>
 <p>La calibration de la distance parcourue par un robot peut être réalisée en fixant un paramètre de consigne moteur, comme une valeur PWM constante, et en utilisant un capteur ultrasonique pour mesurer le déplacement. Le robot est initialement positionné face à un obstacle fixe, tel qu'un mur, et la distance est mesurée à l'aide du capteur ultrasonique. Ensuite, le robot avance avec la consigne moteur définie sur une durée donnée. Une nouvelle mesure de distance est effectuée après l'arrêt du robot. La différence entre la distance initiale et finale permet de calculer la distance parcourue pour cette consigne fixée.</p>
-<p>Ces données de déplacement peuvent ensuite être combinées avec la direction du mouvement, obtenue à partir de capteurs supplémentaires tels que des gyroscopes ou des boussoles numériques, pour estimer la position actuelle du robot dans l'espace. Cette méthode, appelée odométrie, permet de construire une carte de l'environnement en intégrant les distances parcourues et les orientations successives. Lorsque l'odométrie est combinée avec des données provenant de capteurs ultrasoniques, le robot peut non seulement tracer sa propre trajectoire, mais également détecter et localiser les obstacles rencontrés.</p>
-<p>Installation du driver moteur TBundefinedFNG :</p>
+<p>Ces données de déplacement sont combinées avec la direction du mouvement, obtenue à partir de la centrale inertielle MPU-6050 (gyroscope axe Z, voir 2.6) fusionnée avec l'odométrie moteur par filtre complémentaire, pour estimer la position actuelle du robot dans l'espace. Cette méthode, appelée odométrie, permet de construire une carte de l'environnement en intégrant les distances parcourues et les orientations successives. Lorsque l'odométrie est combinée avec des données provenant de capteurs ultrasoniques, le robot peut non seulement tracer sa propre trajectoire, mais également détecter et localiser les obstacles rencontrés.</p>
+<p>Installation du driver moteur TB6612FNG :</p>
 <pre><code class="language-bash"># 1. Se placer dans le dossier du projet
 cd ~/hercule/Motors
 
@@ -224,149 +247,287 @@ python motors_share_file.py
 # 8. Quitter l'environnement
 deactivate</code></pre>
 <p>Hercule lit dans <code>/home/pi/hercule/share_files/zeus/motors_states.json</code>.</p>
-<h3>undefined.undefined Accéléromètre</h3>
-<h3>undefined.undefined Température</h3>
-<h3>undefined.undefined Luminosité</h3>
-<h3>undefined.undefined Gyroscope</h3>
+<h3>2.3 Accéléromètre</h3>
+<h3>2.4 Température</h3>
+<p>Zeus intègre un capteur Grove de température et d'humidité (DHT11, ou DHT22/AM2302 pour la version Pro) connecté au port numérique D26 (BCM 26) de la Grove Base HAT. La température ambiante est ainsi mesurée en complément de la température interne du die du MPU-6050 (voir 2.6).</p>
+<table>
+<thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Port Grove</td><td>D26 (numérique, BCM 26)</td></tr>
+<tr><td>Protocole</td><td>one-wire propriétaire DHT</td></tr>
+<tr><td>Plage de température</td><td>0 à 50 °C (DHT11) / -40 à 80 °C (DHT22)</td></tr>
+<tr><td>Précision température</td><td>±2 °C (DHT11) / ±0,5 °C (DHT22)</td></tr>
+<tr><td>Humidité</td><td>0 à 100 %RH</td></tr>
+<tr><td>Bibliothèque Python</td><td>seeed-python-dht (module seeed_dht)</td></tr>
+</tbody></table>
+<p>Le pilote est implémenté dans <code>capteurs/grove_dht.py</code> (classe <code>GroveDHT</code>) : <code>seeed_dht.DHT(type, bcm_pin).read()</code> renvoie le couple (humidité %, température °C). <code>main.py</code> enregistre périodiquement ces mesures dans la base SQLite (capteurs <code>temperature</code> en °C et <code>humidity</code> en %RH), visualisables dans le tableau de bord Dash et via l'API <code>/api/sensors</code> de l'interface web. En mode <code>--simulate</code>, des valeurs aléatoires sont générées. Le type de capteur se règle dans <code>parameters.yaml</code> (section <code>temperature:</code> : <code>type: "11"</code> ou <code>"22"</code>, <code>grove_port</code>, <code>bcm_pin</code>, <code>read_interval_s</code>).</p>
+<p>Annonce vocale des seuils : si <code>temperature.announce</code> est vrai, Zeus dit la température à voix haute (gTTS, <code>audio/speaker.py</code>) dès qu'elle franchit <code>temperature.alert_min_c</code> ou <code>temperature.alert_max_c</code> (<code>capteurs/temperature_alert.py</code>, détection de front + réannonce toutes les <code>alert_cooldown_s</code> secondes tant que la valeur reste hors plage ; chaque alerte est aussi enregistrée dans SQLite sous <code>temperature_alert</code>). En mode <code>--voice</code>, la commande « température » / « quelle température » / « il fait combien » (<code>audio/voice_commands.py</code>) provoque une réponse orale avec la dernière température et l'humidité mesurées.</p>
+<p>Fixation mécanique : le module Grove DHT (PCB 40 x 20 mm, sans trous de fixation) est reçu dans un support imprimé en 3D emboîtable sur le châssis LEGO (<code>stl/zeus_support_dht_v1.stl</code>, voir 9.1.1) ; le câble Grove (4 fils) rejoint le port D26 (BCM 26) de la Base HAT.</p>
+<h3>2.5 Luminosité</h3>
+<p>Zeus intègre un capteur de luminosité Grove - Light Sensor v1.2 (photorésistance + amplificateur LM358), connecté au port analogique A0 de la Grove Base HAT. La Base HAT embarque un convertisseur analogique-numérique ADS1015 12 bits (bus I2C 1, adresse 0x48 par défaut) qui numérise les quatre ports analogiques A0-A3 ; aucun composant supplémentaire n'est nécessaire.</p>
+<table>
+<thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Port Grove</td><td>A0 (analogique) ; A1-A3 restent libres</td></tr>
+<tr><td>ADC</td><td>ADS1015 embarqué dans la Base HAT, bus I2C 1, adresse 0x48</td></tr>
+<tr><td>Plage de conversion</td><td>12 bits, 0-2047 en single-ended (PGA ±4,096 V, 128 SPS)</td></tr>
+<tr><td>Sortie utile</td><td>pourcentage de pleine échelle (0-100 %)</td></tr>
+<tr><td>Driver</td><td>capteurs/grove_light.py (smbus2), test : python3 -m capteurs.grove_light --simulate</td></tr>
+</tbody></table>
+<p>Le pilote capteurs/grove_light.py (classe GroveLight) pilote l'ADS1015 via smbus2 (déjà requis pour le driver moteur) : read_raw() renvoie la valeur brute 0-2047, read_percent() le pourcentage de pleine échelle (0-100 %). main.py scrute le capteur toutes les light.read_interval_s secondes (2 s par défaut) et enregistre la luminosité dans SQLite (capteur light, type luminosite, unité %), ce qui met à jour automatiquement /api/sensors et le tableau de bord. Configuration dans parameters.yaml (section light: enabled, grove_port, adc_address, adc_channel, adc_bus, read_interval_s).</p>
+<h3>2.6 Gyroscope et centrale inertielle : MPU-6050 (GY-521)</h3>
+<p>Zeus intègre une centrale inertielle (IMU) MPU-6050, montée sur le module GY-521, connecté à un port I2C du Grove Base HAT. Le MPU-6050 combine un accéléromètre 3 axes et un gyroscope 3 axes sur le bus I2C (adresse par défaut 0x68, 0x69 si la broche AD0 est tirée à VCC). Zeus exploite principalement le gyroscope axe Z (yaw rate) pour corriger la dérive du cap de l'odométrie et améliorer la qualité du SLAM.</p>
+<table>
+<thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Bus I2C</td><td>Bus 1 (partagé avec le driver TB6612FNG à 0x14)</td></tr>
+<tr><td>Adresse I2C</td><td>0x68 (AD0 à GND)</td></tr>
+<tr><td>Gyroscope</td><td>3 axes, pleine échelle configurable 250 à 2000 deg/s</td></tr>
+<tr><td>Accéléromètre</td><td>3 axes, pleine échelle configurable 2 à 16 g</td></tr>
+<tr><td>Température</td><td>capteur de température du die intégré</td></tr>
+<tr><td>Alimentation</td><td>3.3V - 5V (module GY-521 avec régulateur)</td></tr>
+</tbody></table>
+<p>Le driver Python est implémenté dans <code>capteurs/mpu6050.py</code>. Il fournit la lecture brute et calibrée du gyroscope et de l'accéléromètre via <code>smbus2</code> (déjà requis pour le driver moteur). Une calibration au repos (robot immobile) estime le biais du gyroscope Z, soustrait ensuite à chaque lecture. En mode <code>--simulate</code>, le driver génère des valeurs aléatoires, ce qui permet de tester toute la chaîne sans matériel.</p>
+<h4>Fusion gyroscope dans l'odométrie et le SLAM</h4>
+<p>L'odométrie de Zeus reste fondée sur l'intégration des commandes moteur (<code>slam/pose.py</code>), mais le cap (theta) est désormais corrigé en continu par le gyroscope Z via un filtre complémentaire dans <code>PoseTracker.apply_gyro()</code> : à chaque itération de la boucle principale (<code>main.py</code>, fréquence <code>imu.read_interval_s</code> = 50 ms), la vitesse angulaire Z mesurée est intégrée et fusionnée avec le cap estimé par les commandes moteur, selon le gain <code>imu.gyro_fusion_gain</code> (0,8 par défaut : 80 % gyroscope, 20 % moteurs). Ce mécanisme réduit fortement la dérive de cap, principale source d'erreur de position pour un robot différentiel, et améliore d'autant la précision de la grille d'occupation construite par le SLAM (<code>slam/mapper.py</code>), puisque l'angle mondial de chaque rayon sonar dépend directement de theta.</p>
+<p>Les mesures IMU (yaw rate en deg/s, accélération en g) sont également enregistrées dans la base SQLite alongside des capteurs à ultrasons, sous les noms de capteurs <code>imu_gyro_z</code> et <code>imu_accel</code>, ce qui permet de les visualiser dans le tableau de bord et de les rejouer hors ligne.</p>
+<h4>Câblage du GY-521</h4>
+<table>
+<thead><tr><th>Fil GY-521</th><th>Connexion Base HAT</th></tr></thead>
+<tbody>
+<tr><td>VCC (rouge)</td><td>5V ou 3.3V du port I2C</td></tr>
+<tr><td>GND (noir)</td><td>GND du port I2C</td></tr>
+<tr><td>SCL (jaune)</td><td>SCL du port I2C (bus 1)</td></tr>
+<tr><td>SDA (blanc)</td><td>SDA du port I2C (bus 1)</td></tr>
+<tr><td>AD0</td><td>GND (adresse 0x68) ou VCC (0x69)</td></tr>
+</tbody></table>
+<p>Fixation mécanique : le module GY-521 (PCB 21 x 16 mm, sans trous de fixation) est reçu dans un support imprimé en 3D emboîtable sur le châssis LEGO (<code>stl/zeus_support_imu_gy521_v1.stl</code>, voir 9.1.1) ; le câble I2C (4 fils) rejoint un port I2C de la Base HAT.</p>
+<h4>Configuration (<code>parameters.yaml</code>, section <code>imu:</code>)</h4>
+<pre><code class="language-yaml">imu:
+  enabled: true             # false : odométrie purement dead-reckoning
+  bus: 1                    # bus I2C (1 sur Raspberry Pi)
+  address: "0x68"           # adresse I2C du MPU-6050
+  gyro_fs: 250              # pleine échelle gyro (250/500/1000/2000 deg/s)
+  accel_fs: 2               # pleine échelle accel (2/4/8/16 g)
+  gyro_fusion_gain: 0.8     # gain du filtre complémentaire (0=moteurs, 1=gyro)
+  gyro_z_bias_deg_s: 0.0    # biais gyro Z, rempli par la calibration au repos
+  calibration_samples: 200  # échantillons pour la calibration au repos
+  read_interval_s: 0.05     # intervalle min entre deux lectures gyro (20 Hz)</code></pre>
 <hr>
-<h2>undefined. Gestion des déplacements</h2>
+<h3>2.7 Détection de mouvement : capteur PIR (HC-SR501)</h3>
+<p>Zeus intègre un capteur de mouvement à infrarouges passifs (PIR) HC-SR501 (ou module Grove PIR), connecté au port numérique libre D16 (BCM 16) de la Grove Base HAT. Trois fils suffisent : VCC (5V du port Grove), GND et OUT (signal numérique lu sur la broche BCM). Le pilote est implémenté dans <code>capteurs/pir.py</code> (classe <code>PIRSensor</code>, entrée digitale RPi.GPIO avec pull-down) : <code>read()</code> renvoie l'état courant (True tant que la sortie est HIGH) et <code>wait_for_motion(timeout_s)</code> bloque jusqu'au prochain front montant.</p>
+<table>
+<thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Port Grove</td><td>D16 (numérique, BCM 16) ; D18 (BCM 18) reste libre</td></tr>
+<tr><td>Alimentation</td><td>5V (port Grove)</td></tr>
+<tr><td>Sortie</td><td>numérique (HIGH = mouvement détecté)</td></tr>
+<tr><td>Plage de détection</td><td>~3-7 m, cône d'environ 110 degrés (lentille de Fresnel)</td></tr>
+<tr><td>Driver</td><td><code>capteurs/pir.py</code> (RPi.GPIO), test : <code>python3 -m capteurs.pir --simulate</code></td></tr>
+</tbody></table>
+<p><code>main.py</code> scrute le capteur toutes les <code>pir.read_interval_s</code> secondes (0,5 s par défaut) et n'enregistre dans SQLite que les changements d'état (capteur <code>pir_motion</code>, type <code>motion</code>, valeur 0/1, unité <code>bool</code>), avec un heartbeat toutes les <code>pir.heartbeat_s</code> secondes pour garder l'API <code>/api/sensors</code> à jour. Par défaut (<code>pir.announce: true</code>), Zeus annonce « Mouvement détecté » dès le premier front montant, puis réannonce ce message toutes les <code>pir.cooldown_s</code> secondes tant que le mouvement persiste (gTTS, <code>audio/speaker.py</code>, langue <code>pir.lang</code>). Configuration dans <code>parameters.yaml</code> (section <code>pir:</code>). En mode <code>--simulate</code>, des fronts aléatoires sont générés.</p>
+<p>Fixation mécanique : support imprimé en 3D emboîtable sur le châssis LEGO (<code>stl/zeus_support_pir_v1.stl</code>, généré par <code>scripts/generer_support_pir.js</code>) : plaque 40 x 32 x 6 mm avec 4 cylindres-bloc Ø7 mm (entraxe 28 x 20 mm) recevant les vis M2 du PCB 32 x 24 mm ; le dôme de Fresnel (Ø ~23 mm) doit rester entièrement dégagé.</p>
+<h3>2.8 Détection de champ magnétique et odomètre : capteur Hall</h3>
+<p>Zeus embarque un capteur à effet Hall Grove (US1881 ou A3144, sortie numérique active à l'état bas) sur le port D18 (BCM 18) de la Grove Base HAT, piloté par <code>capteurs/hall.py</code> (classe <code>HallSensor</code> : <code>read()</code>, <code>poll_pulses()</code>, <code>get_pulse_count()</code>). Il a deux usages dans <code>main.py</code> :</p>
+<ul>
+<li><strong>Détection de champ magnétique</strong> : les fronts sont journalisés dans SQLite (capteur <code>hall_field</code>, valeur 0/1, unité <code>bool</code>), avec un heartbeat toutes les <code>hall.heartbeat_s</code> secondes ; une annonce vocale « Champ magnétique détecté » est possible (<code>hall.announce</code>, <code>hall.cooldown_s</code>, <code>hall.lang</code>).</li>
+<li><strong>Odomètre sans encodeur</strong> : quatre aimants sont fixés sur la roue droite et chaque impulsion Hall est comptée (<code>capteurs/hall_odometer.py</code>, classe <code>HallOdometer</code>) : la distance parcourue vaut <code>impulsions x (circonférence de la roue / (nombre d'aimants x rapport de réduction))</code>. Le nombre d'impulsions (<code>hall_pulses</code>) et la distance (<code>hall_odometer_cm</code>) sont stockés dans SQLite toutes les <code>hall_odometer.store_interval_s</code> secondes, et la distance Hall est fusionnée à la pose estimée par <code>slam/pose.py</code> (<code>apply_hall_distance</code>, gain <code>hall_odometer.fusion_gain</code>), ce qui corrige la dérive de l'odométrie sans encodeurs (voir 8.1 et 11).</li>
+</ul>
+<table>
+<thead><tr><th>Paramètre</th><th>Valeur</th></tr></thead>
+<tbody>
+<tr><td>Port Grove</td><td>D18 (numérique, BCM 18)</td></tr>
+<tr><td>Polling</td><td>toutes les <code>hall.read_interval_s</code> = 0,02 s (50 Hz, comptage d'impulsions)</td></tr>
+<tr><td>Aimants</td><td><code>hall_odometer.magnets_count</code> = 4 sur la roue droite (<code>wheel_side: "right"</code>)</td></tr>
+<tr><td>Roue</td><td>circonférence <code>wheel_circumference_cm</code> = 9,55 cm (LEGO 56908), <code>gear_ratio</code> = 1,0</td></tr>
+<tr><td>Stockage</td><td><code>hall_pulses</code> et <code>hall_odometer_cm</code> toutes les <code>hall_odometer.store_interval_s</code> = 1 s dans SQLite</td></tr>
+<tr><td>Fusion pose</td><td>gain <code>hall_odometer.fusion_gain</code> = 0,5 dans <code>slam/pose.py</code></td></tr>
+</tbody></table>
+<p>En mode <code>--simulate</code>, des impulsions aléatoires sont générées.</p>
+<h3>2.9 Niveau sonore et alerte vocale : capteur de son Grove</h3>
+<p>Un capteur de niveau sonore Grove (micro analogique) est connecté au port analogique A1 de la Grove Base HAT ; le convertisseur analogique-numérique ADS1015 embarqué de la carte (I2C 0x48, bus 1, canal 1) est lu par <code>capteurs/grove_sound.py</code> (classe <code>GroveSound</code>, pleine échelle 2047, lecture en pourcentage). <code>main.py</code> scrute le niveau toutes les <code>sound.read_interval_s</code> = 0,2 s (pour capter les claquements de mains) et le stocke dans SQLite (capteur <code>sound</code>, type <code>niveau_sonore</code>, unité <code>%</code>). Lorsque le niveau atteint <code>sound.alert_threshold_pct</code> (60 % de la pleine échelle), l'alerte est journalisée (ligne <code>sound_alert</code>) et, si <code>sound.announce</code> est vrai, Zeus l'annonce à l'oral (gTTS via <code>audio/speaker.py</code>, alerteur <code>capteurs/sound_alert.py</code>), au plus une fois toutes les <code>sound.alert_cooldown_s</code> = 30 s tant que le niveau reste élevé. En mode <code>--simulate</code>, des niveaux aléatoires sont générés.</p>
+<hr>
+<h2>3. Gestion des déplacements</h2>
 <p>Le Raspberry Pi est le centre névralgique du robot. Il est responsable du traitement des données, de la prise de décision, des interactions utilisateur et de l'exécution des algorithmes de haut niveau.</p>
-<h3>undefined.undefined Déplacement</h3>
+<h3>3.1 Déplacement</h3>
 <p>Zeus, le Raspberry Pi dédié à la prise de décision, reçoit en temps réel les données collectées par Hercule via une connexion sécurisée utilisant le protocole SSH. Les distances mesurées par les capteurs ultrasoniques détectent les obstacles à l'avant, à l'arrière, à gauche et à droite du robot.</p>
-<h4>undefined.undefined.undefined Mode exploration</h4>
+<h4>3.1.1 Mode exploration</h4>
 <p>Dans un premier temps, un programme simple et "naïf" est utilisé pour gérer les déplacements d'Zeus. La stratégie du robot est une exploration réactive basée sur des priorités. Il n'a pas de carte, mais il réagit instantanément à son environnement pour ne jamais rester bloqué (<code>/home/zeus/random_walk.py</code>).</p>
 <p>Ordre de priorité :</p>
 <ol>
-<li><strong>Priorité maximale : éviter l'impact frontal.</strong> Si un obstacle est détecté à moins de undefined cm devant lui, il effectue un pivot aléatoire (tourne à gauche ou à droite sur lui-même).</li>
-<li><strong>Priorité moyenne : correction de trajectoire (murs latéraux).</strong> Si le robot s'approche trop d'un mur sur les côtés (moins de undefined cm), il effectue un virage doux (nudge) en ralentissant le moteur du côté concerné.</li>
-<li><strong>État par défaut : exploration "organique".</strong> Si la voie est libre (front &gt; undefined cm et côtés &gt; undefined cm), il avance avec du bruit aléatoire (variation de vitesse entre les deux roues) pour éviter les lignes droites parfaites.</li>
+<li><strong>Priorité maximale : éviter l'impact frontal.</strong> Si un obstacle est détecté à moins de 25 cm devant lui, il effectue un pivot aléatoire (tourne à gauche ou à droite sur lui-même).</li>
+<li><strong>Priorité moyenne : correction de trajectoire (murs latéraux).</strong> Si le robot s'approche trop d'un mur sur les côtés (moins de 15 cm), il effectue un virage doux (nudge) en ralentissant le moteur du côté concerné.</li>
+<li><strong>État par défaut : exploration "organique".</strong> Si la voie est libre (front &gt; 25 cm et côtés &gt; 15 cm), il avance avec du bruit aléatoire (variation de vitesse entre les deux roues) pour éviter les lignes droites parfaites.</li>
 </ol>
-<h4>undefined.undefined.undefined Mode couverture de zone (boustrophedon)</h4>
-<p>Afin de cartographier complètement une pièce de manière systématique, un second mode de navigation a été ajouté : la couverture de zone par algorithme boustrophedon (motif en « lignes de tondeuse »), implémenté dans <code>navigation/boustrophedon.py</code> et activé par l'option <code>--coverage</code> de <code>main.py</code> (<code>pythonundefined main.py --coverage</code>).</p>
-<p>La zone à couvrir est un rectangle de largeur <code>width_m</code> et de hauteur <code>height_m</code> (section <code>coverage:</code> de <code>parameters.yaml</code>), parcouru par des passes parallèles espacées de <code>lane_spacing_m</code> (undefined,undefined m par défaut), en alternant le sens de parcours à chaque extrémité pour minimiser les virages. Le chemin est une liste de waypoints (x, y) exprimés en mètres dans le repère monde dont l'origine est la pose de départ du robot.</p>
+<h4>3.1.2 Mode couverture de zone (boustrophedon)</h4>
+<p>Afin de cartographier complètement une pièce de manière systématique, un second mode de navigation a été ajouté : la couverture de zone par algorithme boustrophedon (motif en « lignes de tondeuse »), implémenté dans <code>navigation/boustrophedon.py</code> et activé par l'option <code>--coverage</code> de <code>main.py</code> (<code>python3 main.py --coverage</code>).</p>
+<p>La zone à couvrir est un rectangle de largeur <code>width_m</code> et de hauteur <code>height_m</code> (section <code>coverage:</code> de <code>parameters.yaml</code>), parcouru par des passes parallèles espacées de <code>lane_spacing_m</code> (0,5 m par défaut), en alternant le sens de parcours à chaque extrémité pour minimiser les virages. Le chemin est une liste de waypoints (x, y) exprimés en mètres dans le repère monde dont l'origine est la pose de départ du robot.</p>
 <p>Le contrôleur <code>BoustrophedonNavigator</code> empile trois couches de décision, par ordre de priorité :</p>
 <ol>
-<li><strong>Sécurité</strong> : si un obstacle est détecté devant à moins de <code>safety_front_cm</code> (undefined cm), Zeus s'arrête et pivote sur place.</li>
-<li><strong>Atteinte du waypoint</strong> : lorsque la distance au waypoint courant devient inférieure à <code>waypoint_tolerance_m</code> (undefined,undefined m), le waypoint suivant est sélectionné.</li>
-<li><strong>Suivi de trajectoire</strong> : l'erreur de cap entre la direction du waypoint et le cap estimé par odométrie est calculée ; au-delà de <code>turn_threshold_deg</code> (undefined degrés), Zeus pivote sur place ; sinon il avance en corrigeant sa trajectoire par un différentiel de vitesse des roues proportionnel à l'erreur (<code>heading_gain</code>).</li>
+<li><strong>Sécurité</strong> : si un obstacle est détecté devant à moins de <code>safety_front_cm</code> (25 cm), Zeus s'arrête et pivote sur place.</li>
+<li><strong>Atteinte du waypoint</strong> : lorsque la distance au waypoint courant devient inférieure à <code>waypoint_tolerance_m</code> (0,15 m), le waypoint suivant est sélectionné.</li>
+<li><strong>Suivi de trajectoire</strong> : l'erreur de cap entre la direction du waypoint et le cap estimé par odométrie est calculée ; au-delà de <code>turn_threshold_deg</code> (25 degrés), Zeus pivote sur place ; sinon il avance en corrigeant sa trajectoire par un différentiel de vitesse des roues proportionnel à l'erreur (<code>heading_gain</code>).</li>
 </ol>
 <p>Les actions retournées sont compatibles avec l'odométrie (<code>slam/pose.py</code>), de sorte que la pose estimée continue d'être intégrée pendant la couverture. Lorsque tous les waypoints sont atteints, le robot s'arrête : la pièce est alors entièrement couverte.</p>
-<h4>undefined.undefined.undefined Détection sémantique d'obstacles (YOLOvundefined nano)</h4>
-<p>En complément des capteurs ultrasoniques et de la reconnaissance faciale, Zeus intègre une détection d'obstacles sémantiques par vision : un modèle YOLOvundefined en version nano, la variante la plus légère de la famille YOLOvundefined, compatible avec le Raspberry Pi undefinedB+. L'inférence est exécutée localement, sur le flux de la PiCam, par <code>vision/semantic_obstacles.py</code>, dans un thread d'arrière-plan.</p>
-<p>Les classes surveillées sont configurables (section <code>obstacles:</code> de <code>parameters.yaml</code>) : par défaut <code>person</code>, <code>chair</code> et <code>door</code> (personne, chaise, porte). Le modèle COCO <code>yolovundefinedn.pt</code> reconnaît <code>person</code> et <code>chair</code> mais pas <code>door</code> ; pour détecter également les portes, le modèle Open Images Vundefined <code>yolovundefinedn-oivundefined.pt</code> (également en version nano) est utilisé par défaut, car il contient la classe <code>Door</code>. Un modèle affiné sur mesure peut remplacer l'un ou l'autre. Pour de meilleures performances sur le Pi undefinedB+, le modèle peut être exporté une fois au format NCNN (<code>yolo export model=yolovundefinedn-oivundefined.pt format=ncnn</code>), plus rapide que PyTorch sur ce processeur.</p>
-<p>Le détecteur (<code>SemanticObstacleDetector</code>) capture les images via Picameraundefined (avec repli sur le flux MJPEG <code>stream_url</code>), exécute l'inférence à résolution réduite (<code>imgsz: undefined</code>) une image sur <code>frame_skip</code>, et conserve les dernières détections de manière thread-safe. Une détection compte comme obstacle gênant lorsqu'elle se trouve dans la bande centrale de l'image (<code>center_zone</code>, undefined % de la largeur par défaut, c'est-à-dire « droit devant ») et qu'elle est proche : sa boîte occupe au moins <code>min_area_frac</code> de l'image, ou bien le sonar frontal confirme un obstacle à moins de <code>confirm_sonar_cm</code>.</p>
-<p>La couche de sécurité <code>navigation/semantic_safety.py</code> (<code>SemanticSafety</code>) s'empile au-dessus de n'importe quel mode de conduite (exploration undefined.undefined.undefined, couverture undefined.undefined.undefined, cerveau Keraunos) avec la priorité maximale : si un obstacle sémantique bloque la voie, Zeus s'arrête puis pivote du côté le plus dégagé, déterminé en comparant la surface totale des obstacles détectés à gauche et à droite de l'image, sans appeler l'algorithme de navigation sous-jacent. En mode <code>--simulate</code>, aucune caméra n'est ouverte et la couche reste inactive. Sans matériel, la logique est vérifiée par les tests unitaires <code>pythonundefined vision/test_semantic_obstacles.py</code>.</p>
-<h4>undefined.undefined.undefined Pilotage vocal des déplacements (Vosk)</h4>
-<p>Un troisième mode de conduite, manuel cette fois, est implémenté dans <code>audio/voice_commands.py</code> et activé par l'option <code>--voice</code> de <code>main.py</code> (<code>pythonundefined main.py --voice</code>), ou en script autonome (<code>pythonundefined -m audio.voice_commands</code>). Le microphone USB est écouté en continu par Vosk, hors ligne, avec un reconnaisseur restreint à une petite grammaire d'ordres de déplacement en français : la restriction de la grammaire (argument <code>grammar</code> du <code>KaldiRecognizer</code>) améliore nettement la précision du petit modèle français (<code>vosk-model-small-fr-undefined.undefined</code>, undefined kHz) sur ces ordres simples.</p>
+<h4>3.1.3 Détection sémantique d'obstacles (YOLOv8 nano)</h4>
+<p>En complément des capteurs ultrasoniques et de la reconnaissance faciale, Zeus intègre une détection d'obstacles sémantiques par vision : un modèle YOLOv8 en version nano, la variante la plus légère de la famille YOLOv8, compatible avec le Raspberry Pi 3B+. L'inférence est exécutée localement, sur le flux de la PiCam, par <code>vision/semantic_obstacles.py</code>, dans un thread d'arrière-plan.</p>
+<p>Les classes surveillées sont configurables (section <code>obstacles:</code> de <code>parameters.yaml</code>) : par défaut <code>person</code>, <code>chair</code> et <code>door</code> (personne, chaise, porte). Le modèle COCO <code>yolov8n.pt</code> reconnaît <code>person</code> et <code>chair</code> mais pas <code>door</code> ; pour détecter également les portes, le modèle Open Images V7 <code>yolov8n-oiv7.pt</code> (également en version nano) est utilisé par défaut, car il contient la classe <code>Door</code>. Un modèle affiné sur mesure peut remplacer l'un ou l'autre. Pour de meilleures performances sur le Pi 3B+, le modèle peut être exporté une fois au format NCNN (<code>yolo export model=yolov8n-oiv7.pt format=ncnn</code>), plus rapide que PyTorch sur ce processeur.</p>
+<p>Le détecteur (<code>SemanticObstacleDetector</code>) capture les images via Picamera2 (avec repli sur le flux MJPEG <code>stream_url</code>), exécute l'inférence à résolution réduite (<code>imgsz: 320</code>) une image sur <code>frame_skip</code>, et conserve les dernières détections de manière thread-safe. Une détection compte comme obstacle gênant lorsqu'elle se trouve dans la bande centrale de l'image (<code>center_zone</code>, 50 % de la largeur par défaut, c'est-à-dire « droit devant ») et qu'elle est proche : sa boîte occupe au moins <code>min_area_frac</code> de l'image, ou bien le sonar frontal confirme un obstacle à moins de <code>confirm_sonar_cm</code>.</p>
+<p>La couche de sécurité <code>navigation/semantic_safety.py</code> (<code>SemanticSafety</code>) s'empile au-dessus de n'importe quel mode de conduite (exploration 3.1.1, couverture 3.1.2, cerveau Keraunos) avec la priorité maximale : si un obstacle sémantique bloque la voie, Zeus s'arrête puis pivote du côté le plus dégagé, déterminé en comparant la surface totale des obstacles détectés à gauche et à droite de l'image, sans appeler l'algorithme de navigation sous-jacent. En mode <code>--simulate</code>, aucune caméra n'est ouverte et la couche reste inactive. Sans matériel, la logique est vérifiée par les tests unitaires <code>python3 vision/test_semantic_obstacles.py</code>.</p>
+<h4>3.1.4 Pilotage vocal des déplacements (Vosk)</h4>
+<p>Un troisième mode de conduite, manuel cette fois, est implémenté dans <code>audio/voice_commands.py</code> et activé par l'option <code>--voice</code> de <code>main.py</code> (<code>python3 main.py --voice</code>), ou en script autonome (<code>python3 -m audio.voice_commands</code>). Le microphone USB est écouté en continu par Vosk, hors ligne, avec un reconnaisseur restreint à une petite grammaire d'ordres de déplacement en français : la restriction de la grammaire (argument <code>grammar</code> du <code>KaldiRecognizer</code>) améliore nettement la précision du petit modèle français (<code>vosk-model-small-fr-0.22</code>, 16 kHz) sur ces ordres simples.</p>
 <p>Les ordres reconnus et leur exécution sur les moteurs :</p>
-<table><thead><tr><th>Ordre vocal</th><th>Action</th></tr></thead><tbody><tr><td>« avance », « en avant », « tout droit »</td><td>marche avant pendant <code>drive_duration_s</code></td></tr><tr><td>« recule », « en arrière »</td><td>marche arrière pendant <code>drive_duration_s</code></td></tr><tr><td>« gauche », « tourne à gauche »</td><td>pivot d'environ undefined degrés à gauche (<code>turn_quarter_s</code>)</td></tr><tr><td>« droite », « tourne à droite »</td><td>pivot d'environ undefined degrés à droite (<code>turn_quarter_s</code>)</td></tr><tr><td>« demi-tour »</td><td>pivot de undefined degrés (undefined x <code>turn_quarter_s</code>)</td></tr><tr><td>« stop », « arrête-toi »</td><td>arrêt immédiat</td></tr></tbody></table>
-<p>La sécurité est assurée par le sonar frontal : l'ordre « avance » est refusé (arrêt immédiat, annonce « Obstacle devant, je m'arrête ») lorsque <code>front_range</code> mesure moins de <code>voice_commands.safety_front_cm</code> (undefined cm par défaut), ce qui évite de foncer dans un obstacle même si l'ordre est donné. Chaque ordre exécuté peut être confirmé à voix haute par synthèse vocale gTTS (<code>voice_commands.confirm</code>, ex. « J'avance »). Les actions produites (« drive », « backward », « pivot », « stop ») sont des dictionnaires compatibles avec l'odométrie (<code>slam/pose.py</code>), donc la pose estimée reste correcte en mode vocal. Les phrases reconnues, les durées, la vitesse, le seuil de sécurité et les phrases de confirmation sont configurables dans la section <code>voice_commands:</code> de <code>parameters.yaml</code>. Sans matériel, la logique (analyse du texte reconnu, exécution, sécurité, annonces) est vérifiée par les tests unitaires <code>tests/test_voice_commands.py</code> (reconnaisseur et moteurs simulés).</p>
+<table>
+<thead><tr><th>Ordre vocal</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td>« avance », « en avant », « tout droit »</td><td>marche avant pendant <code>drive_duration_s</code></td></tr>
+<tr><td>« recule », « en arrière »</td><td>marche arrière pendant <code>drive_duration_s</code></td></tr>
+<tr><td>« gauche », « tourne à gauche »</td><td>pivot d'environ 90 degrés à gauche (<code>turn_quarter_s</code>)</td></tr>
+<tr><td>« droite », « tourne à droite »</td><td>pivot d'environ 90 degrés à droite (<code>turn_quarter_s</code>)</td></tr>
+<tr><td>« demi-tour »</td><td>pivot de 180 degrés (2 x <code>turn_quarter_s</code>)</td></tr>
+<tr><td>« stop », « arrête-toi »</td><td>arrêt immédiat</td></tr>
+</tbody></table>
+<p>La sécurité est assurée par le sonar frontal : l'ordre « avance » est refusé (arrêt immédiat, annonce « Obstacle devant, je m'arrête ») lorsque <code>front_range</code> mesure moins de <code>voice_commands.safety_front_cm</code> (30 cm par défaut), ce qui évite de foncer dans un obstacle même si l'ordre est donné. Chaque ordre exécuté peut être confirmé à voix haute par synthèse vocale gTTS (<code>voice_commands.confirm</code>, ex. « J'avance »). Les actions produites (« drive », « backward », « pivot », « stop ») sont des dictionnaires compatibles avec l'odométrie (<code>slam/pose.py</code>), donc la pose estimée reste correcte en mode vocal. Les phrases reconnues, les durées, la vitesse, le seuil de sécurité et les phrases de confirmation sont configurables dans la section <code>voice_commands:</code> de <code>parameters.yaml</code>. Sans matériel, la logique (analyse du texte reconnu, exécution, sécurité, annonces) est vérifiée par les tests unitaires <code>tests/test_voice_commands.py</code> (reconnaisseur et moteurs simulés).</p>
 <hr>
-<h2>undefined. Picam et micro</h2>
-<h3>undefined.undefined Reconnaissance vocale : microphone USB et Vosk</h3>
+<h2>4. Picam et micro</h2>
+<h3>4.1 Reconnaissance vocale : microphone USB et Vosk</h3>
 <p>Afin de doter Zeus de la possibilité d'écouter son équipe, Zeus utilise un dongle USB microphone, puis éventuellement un microphone Bluetooth (casque, puis téléphone).</p>
-<p><em>[Image « Microphone USB » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
+<p><em>[image « Microphone USB » non incluse dans la version publique]</em></p>
 <p>On utilise la bibliothèque Vosk pour doter Zeus de capacités de reconnaissance vocale en local. Vosk est une solution légère et puissante, idéale pour les environnements embarqués, car elle fonctionne sans dépendance à une connexion Internet. Cela garantit une rapidité d'exécution et une fiabilité accrue, même dans des environnements où l'accès au réseau peut être limité.</p>
 <p>Grâce à cette intégration, Zeus peut interpréter des commandes vocales même en mode déconnecté :</p>
 <ul>
 <li>"Avance" ou "Recule" pour le mouvement.</li>
 <li>"Tourne à gauche / Tourne à droite" : commandes simples pour ajuster la direction.</li>
-<li>"Avance de undefined mètres" : le robot utilise ses capteurs pour parcourir la distance spécifiée.</li>
+<li>"Avance de 2 mètres" : le robot utilise ses capteurs pour parcourir la distance spécifiée.</li>
 <li>"Stop" : interrompt immédiatement le mouvement.</li>
 </ul>
-<p>Les commandes vocales ont une priorité supérieure par rapport aux différents algorithmes. Lorsqu'un utilisateur parle, le microphone capture l'entrée audio, traitée en temps réel par Vosk. La bibliothèque transcrit le contenu vocal en texte, analysé pour identifier les commandes pertinentes. Par exemple, lorsque la commande "stop" est prononcée, le contenu vocal est transcrit dans le fichier <code>vocal.txt</code>, analysé et retranscrit en ordre ("moteur_gauche, undefined" et "moteur_droit, undefined"), stocké dans la base de données Redis et envoyé à Hercule en SSH pour être exécuté. Depuis l'intégration du pilotage vocal embarqué (voir undefined.undefined.undefined), les ordres simples de déplacement sont reconnus directement sur le Pi par <code>audio/voice_commands.py</code> (grammaire Vosk restreinte) et exécutés localement sur les moteurs, sans passer par Keraunos.</p>
-<h3>undefined.undefined Vidéo : PiCam et Picameraundefined</h3>
+<p>Les commandes vocales ont une priorité supérieure par rapport aux différents algorithmes. Lorsqu'un utilisateur parle, le microphone capture l'entrée audio, traitée en temps réel par Vosk. La bibliothèque transcrit le contenu vocal en texte, analysé pour identifier les commandes pertinentes. Par exemple, lorsque la commande "stop" est prononcée, le contenu vocal est transcrit dans le fichier <code>vocal.txt</code>, analysé et retranscrit en ordre ("moteur_gauche, 0" et "moteur_droit, 0"), stocké dans la base de données SQLite et envoyé à Hercule en SSH pour être exécuté. Depuis l'intégration du pilotage vocal embarqué (voir 3.1.4), les ordres simples de déplacement sont reconnus directement sur le Pi par <code>audio/voice_commands.py</code> (grammaire Vosk restreinte) et exécutés localement sur les moteurs, sans passer par Keraunos.</p>
+<h3>4.2 Vidéo : PiCam et Picamera2</h3>
 <p>Sur Zeus, on utilise la PiCam (Raspberry Pi Camera Module), une caméra spécialement conçue pour être utilisée avec les cartes Raspberry Pi. Elle se connecte directement à la carte via un connecteur CSI (Camera Serial Interface), offrant ainsi une intégration optimale pour des projets embarqués nécessitant de la capture d'images ou de vidéos.</p>
-<p><em>[Image « PiCam Camera Module » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
+<p><em>[image « PiCam Camera Module » non incluse dans la version publique]</em></p>
 <p>Caractéristiques principales :</p>
 <ul>
-<li><strong>Résolutions disponibles</strong> : de undefined MP (modèles anciens) à undefined MP ou plus (modèles récents comme la Pi Camera Module undefined).</li>
+<li><strong>Résolutions disponibles</strong> : de 5 MP (modèles anciens) à 12 MP ou plus (modèles récents comme la Pi Camera Module 3).</li>
 <li><strong>Capteur</strong> : les modèles récents utilisent des capteurs Sony IMX offrant une bonne sensibilité à la lumière et une qualité d'image améliorée.</li>
-<li><strong>Modes de capture</strong> : photo (JPEG, PNG), vidéo (H.undefined, MJPEG), mode timelapse.</li>
+<li><strong>Modes de capture</strong> : photo (JPEG, PNG), vidéo (H.264, MJPEG), mode timelapse.</li>
 <li><strong>Compatibilité</strong> : fonctionne avec Raspberry Pi OS via la bibliothèque libcamera.</li>
 </ul>
-<p>Pour utiliser la PiCam, on utilise la bibliothèque Python Picameraundefined, développée par la Fondation Raspberry Pi pour contrôler les caméras compatibles avec les Raspberry Pi. Elle remplace la bibliothèque Picamera classique par une solution moderne basée sur libcamera.</p>
-<p>Principales fonctionnalités de Picameraundefined : capture d'images en haute résolution, vidéo en temps réel avec des pipelines de traitement personnalisables, capture simultanée de plusieurs flux avec différentes résolutions et formats, support de fonctionnalités avancées comme les flux multiples et la capture en RAW.</p>
-<p>Installation : <code>sudo apt update &amp;&amp; sudo apt install -y pythonundefined-picameraundefined</code></p>
-<p>Une fois la vidéo captée, elle est streamée sur le port undefined.</p>
-<h3>undefined.undefined Synthèse vocale : haut-parleur</h3>
+<p>Pour utiliser la PiCam, on utilise la bibliothèque Python Picamera2, développée par la Fondation Raspberry Pi pour contrôler les caméras compatibles avec les Raspberry Pi. Elle remplace la bibliothèque Picamera classique par une solution moderne basée sur libcamera.</p>
+<p>Principales fonctionnalités de Picamera2 : capture d'images en haute résolution, vidéo en temps réel avec des pipelines de traitement personnalisables, capture simultanée de plusieurs flux avec différentes résolutions et formats, support de fonctionnalités avancées comme les flux multiples et la capture en RAW.</p>
+<p>Installation : <code>sudo apt update &amp;&amp; sudo apt install -y python3-picamera2</code></p>
+<p>Une fois la vidéo captée, elle est streamée sur le port 8000.</p>
+<h3>4.3 Synthèse vocale : haut-parleur</h3>
 <p>Pour permettre au robot de s'exprimer (ce qu'il fait, le nom des choses ou des personnes qu'il connaît, ou répondre à des questions plus complexes), Zeus utilise les informations contextuelles pour déclencher des phrases prédéfinies, comme avertir qu'un obstacle est proche ("Attention, obstacle détecté à gauche !"). Zeus annonce vocalement : "Obstacle détecté à l'avant. Je tourne à droite." ou dit bonjour puis le nom de la personne reconnue.</p>
+<h3>4.4 Chat vocal depuis le smartphone : page /voice et API /api/voice*</h3>
+<p>Zeus embarque une page web de conversation vocale pensée pour le navigateur d'un smartphone : <code>http://&lt;ip-de-zeus&gt;:8080/voice</code> (page <code>web/voice.html</code>, servie par <code>web/server.py</code> lorsque <code>voice_chat.enabled</code> est vrai). Un appui long sur le bouton « Appuie et parle » enregistre la voix du téléphone (WAV mono PCM 16 bits, 16 kHz, construit côté navigateur) et l'envoie en POST brut à <code>/api/voice</code> (en-têtes <code>X-Session</code> et <code>X-Lang</code>). Le moteur <code>web/voice_chat.py</code> (<code>VoiceChatEngine</code>) transcrit alors l'audio (STT Whisper via Keraunos si <code>keraunos.enabled</code>, sinon modèle Whisper local), interroge le LLM de Keraunos (Ollama, modèle général) avec un historique de conversation par session et une consigne système « orale » (réponses courtes, en français), puis synthétise la réponse en gTTS : le mp3 est joué sur le haut-parleur du Pi (mpg321) et renvoyé en base64 au téléphone, qui le joue à son tour. <code>POST /api/voice_text</code> envoie directement du texte (sans étape STT), <code>GET /api/voice_history</code> consulte l'historique d'une session et <code>POST /api/voice_reset</code> le réinitialise. Configuration dans <code>parameters.yaml</code> (section <code>voice_chat:</code> : langue, fréquence d'échantillonnage, historique maximal par session, consigne système, TTS jouée ou non sur le robot, fichier d'historique dans <code>data_dir</code>). Sans Keraunos ni matériel audio, le mode simulé (<code>ZEUS_VOICE_SIMULATE=1</code>, ou la simulation, voir 10.2) répond par des phrases factices de Zeus, ce qui permet de tester toute l'interface depuis un smartphone sur le réseau local. Le microphone d'un navigateur exigeant un contexte sécurisé, l'accès se fait en HTTPS ou, en HTTP sur le réseau local, par exemple avec Firefox Android (Chrome exige le flag « Insecure origins treated as secure »).</p>
 <hr>
-<h2>undefined. Alimentation : batteries lithium</h2>
-<p>Pour garantir l'autonomie de Zeus, chaque Raspberry Pi est alimenté par une batterie dédiée. Les batteries choisies sont des Raspberry Pi Lithium Battery Power Pack (SunFounder), d'une capacité de undefined mAh, délivrant une tension de undefinedV/undefined.undefinedA, parfaitement adaptée aux besoins énergétiques des Raspberry Pi.</p>
-<p><em>[Image « Batterie lithium » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p>Les moteurs sont alimentés séparément par un bloc dédié. Cette séparation garantit que l'alimentation des capteurs et du Raspberry Pi reste stable, même lorsque les moteurs, qui consomment plus d'énergie, sont activés. Les batteries sont rechargeables via un port micro-USB standard. Un temps de charge complet est généralement compris entre undefined et undefined heures. Il est également envisagé d'intégrer une station de recharge autonome.</p>
+<h2>5. Alimentation : batteries lithium</h2>
+<p>Pour garantir l'autonomie de Zeus, chaque Raspberry Pi est alimenté par une batterie dédiée. Les batteries choisies sont des Raspberry Pi Lithium Battery Power Pack (SunFounder), d'une capacité de 3800 mAh, délivrant une tension de 5V/1.8A, parfaitement adaptée aux besoins énergétiques des Raspberry Pi.</p>
+<p><em>[image « Batterie lithium » non incluse dans la version publique]</em></p>
+<p>Les moteurs sont alimentés séparément par un bloc dédié. Cette séparation garantit que l'alimentation des capteurs et du Raspberry Pi reste stable, même lorsque les moteurs, qui consomment plus d'énergie, sont activés. Les batteries sont rechargeables via un port micro-USB standard. Un temps de charge complet est généralement compris entre 3 et 4 heures. Il est également envisagé d'intégrer une station de recharge autonome.</p>
 <hr>
-<h2>undefined. Cerveau Keraunos : Ollama uniquement (Docker, SSH)</h2>
+<h2>6. Cerveau Keraunos : Ollama uniquement (Docker, SSH)</h2>
 <p>Keraunos n'héberge qu'Ollama, qui peut tout faire : conversation de décision, reconnaissance de photos (modèles de vision), transcription vocale (modèles Whisper), aide au SLAM, etc. Toute l'inférence IA est donc servie par Ollama sur Keraunos. Le paquet keraunos/ du dépôt, côté Raspberry Pi, se contente d'envoyer les données à Keraunos par SSH et d'appliquer les actions reçues ; les capteurs, les moteurs, l'odométrie, le SLAM et le random walk de repli restent embarqués sur le Pi.</p>
 <p>Exemple de scénario (apprentissage des lieux) : sur commande vocale, Zeus transcrit le nom de la pièce (modèle Whisper sur Keraunos), prend une photo avec la PiCam, la copie sur Keraunos par scp, puis demande à un modèle de vision, toujours en SSH, de la décrire ; la photo étiquetée est conservée sur Keraunos (par exemple dans rooms/&lt;nom&gt;/) afin que des photos ultérieures puissent être comparées par le même modèle de vision (ou par embeddings) pour reconnaître la pièce. Précision importante : chaque appel ollama run est sans état, « apprendre » signifie donc persister les données étiquetées sur Keraunos, et non modifier les poids du modèle.</p>
-<p>Autre exemple (itinéraire) : une fois la carte SLAM construite (grille d'occupation) et les pièces nommées, Zeus exporte la grille (slam.mapper), la copie sur Keraunos par scp, et demande à Ollama, toujours en SSH, le meilleur itinéraire entre deux pièces nommées en tenant compte des obstacles ; Ollama répond par une séquence de points de passage ou d'actions que Zeus exécute ensuite. La grille étant petite (undefined x undefined cellules), elle peut être transmise en texte brut par SSH.</p>
+<p>Autre exemple (itinéraire) : une fois la carte SLAM construite (grille d'occupation) et les pièces nommées, Zeus exporte la grille (slam.mapper), la copie sur Keraunos par scp, et demande à Ollama, toujours en SSH, le meilleur itinéraire entre deux pièces nommées en tenant compte des obstacles ; Ollama répond par une séquence de points de passage ou d'actions que Zeus exécute ensuite. La grille étant petite (80 x 80 cellules), elle peut être transmise en texte brut par SSH.</p>
 <p>Ollama s'exécute dans un conteneur Docker sur une autre machine du réseau local. Aucun port web n'est exposé : Zeus atteint le LLM uniquement par SSH, en exécutant à distance la commande docker exec -i &lt;conteneur&gt; ollama run &lt;modèle&gt; ; le prompt (consigne système + distances ultrasoniques courantes) est envoyé sur l'entrée standard de la commande distante et la réponse est lue sur la sortie standard. L'authentification SSH repose sur une clé préalablement déposée depuis le Raspberry Pi (ssh-copy-id &lt;user&gt;@&lt;host&gt;).</p>
-<p>À chaque boucle de conduite, main.py transmet à Keraunos les distances courantes (avant, arrière, gauche, droite, scan) ; le LLM répond par exactement une action parmi FORWARD, PIVOT LEFT, PIVOT RIGHT, NUDGE LEFT, NUDGE RIGHT, STOP. L'action est appliquée aux moteurs puis retournée dans le même format que le random walk, de sorte que l'odométrie (slam/pose.py) et le SLAM restent inchangés. Si SSH ou le LLM échoue, le random walk réactif (navigation/) reprend automatiquement la main.</p>
-<p>La configuration se fait dans parameters.yaml (section keraunos/ : enabled, ssh_host, ssh_user, ssh_port, docker_container, llm_model, navigation_model, planning_model, vision_model, speech_model, timeout_s). Le modèle doit être présent dans le conteneur (docker exec keraunos ollama pull qwenundefined:undefinedb). Sans matériel, pythonundefined main.py --simulate exécute toute la chaîne avec un LLM simulé. Le conteneur Ollama se pilote uniquement en console (docker exec -it keraunos sh) : aucune interface web n'est installée ni exposée, et le conteneur ne publie aucun port.</p>
-<h3>undefined.undefined Reconnaissance de photos : modèles de vision Ollama (conteneur keraunos)</h3>
+<p>À chaque boucle de conduite, main.py transmet à Keraunos les distances courantes (avant, gauche/droite estimées depuis le balayage 360 degrés, scan) ; le LLM répond par exactement une action parmi FORWARD, PIVOT LEFT, PIVOT RIGHT, NUDGE LEFT, NUDGE RIGHT, STOP. L'action est appliquée aux moteurs puis retournée dans le même format que le random walk, de sorte que l'odométrie (slam/pose.py) et le SLAM restent inchangés. Si SSH ou le LLM échoue, le random walk réactif (navigation/) reprend automatiquement la main.</p>
+<p>La configuration se fait dans parameters.yaml (section keraunos/ : enabled, ssh_host, ssh_user, ssh_port, docker_container, llm_model, navigation_model, planning_model, vision_model, speech_model, timeout_s). Le modèle doit être présent dans le conteneur (docker exec keraunos ollama pull qwen3:32b). Sans matériel, python3 main.py --simulate exécute toute la chaîne avec un LLM simulé. Le conteneur Ollama se pilote uniquement en console (docker exec -it keraunos sh) : aucune interface web n'est installée ni exposée, et le conteneur ne publie aucun port.</p>
+<h3>6.1 Reconnaissance de photos : modèles de vision Ollama (conteneur keraunos)</h3>
 <p>On utilise la bibliothèque OpenCV pour doter Zeus de capacités avancées de vision par ordinateur :</p>
 <ul>
 <li><strong>Détection d'objets</strong> : identifier des objets simples présents dans l'environnement domestique (meubles, bouteilles, portes), localiser des objets d'intérêt comme une tasse ou une télécommande.</li>
 <li><strong>Reconnaissance faciale</strong> : détecter et reconnaître des visages humains dans le champ de vision, saluer les occupants par leur prénom.</li>
 </ul>
 <p>OpenCV prend en charge des algorithmes avancés (segmentation d'images, transformations géométriques, détection de caractéristiques) et peut être intégré avec TensorFlow pour des applications avancées basées sur l'apprentissage profond. YOLO est un modèle de détection d'objets en temps réel basé sur des réseaux de neurones convolutifs, disponible via PyTorch ou Ultralytics.</p>
-<h3>undefined.undefined Transcription vocale : modèles Whisper Ollama (conteneur keraunos)</h3>
+<h3>6.2 Transcription vocale : modèles Whisper Ollama (conteneur keraunos)</h3>
 <p>DeepSpeech, développé par Mozilla, est un modèle open-source de reconnaissance vocale automatique basé sur l'apprentissage profond, conçu pour transcrire la parole en texte de manière efficace, même sur des systèmes avec des ressources limitées. Il fonctionne avec des fichiers audio au format WAV.</p>
 <p>Exemples de commandes vocales avancées :</p>
 <ul>
 <li>"Va dans la cuisine" : le robot utilise sa cartographie pour identifier la position de la cuisine, planifie un chemin optimal et envoie les instructions à Hercule.</li>
 <li>"Va à la borne de recharge" : le robot localise la borne dans sa carte, calcule une trajectoire et atteint la borne.</li>
-<li>"Qu'est-ce qu'il y a devant ?" : Zeus analyse les données des capteurs et répond ("Il y a une chaise à undefined mètre").</li>
+<li>"Qu'est-ce qu'il y a devant ?" : Zeus analyse les données des capteurs et répond ("Il y a une chaise à 1 mètre").</li>
 <li>"Quelle est ma position actuelle ?" : Zeus indique sa position relative sur la carte ("Je suis dans le salon, près de la table").</li>
 <li>"Apprends cette pièce" : ajoute une nouvelle pièce à la cartographie.</li>
 <li>"Suis-moi" : Zeus suit une personne grâce à la reconnaissance faciale.</li>
 </ul>
-<h3>undefined.undefined Modèles dédiés par tâche</h3>
+<h3>6.3 Modèles dédiés par tâche</h3>
 <p>Au lieu d'un seul modèle généraliste, chaque tâche fait appel à son propre modèle Ollama, configuré dans la section <code>keraunos:</code> de <code>parameters.yaml</code> :</p>
-<table><thead><tr><th>Tâche</th><th>Clé</th><th>Modèle par défaut</th><th>Rôle</th></tr></thead><tbody><tr><td>Navigation</td><td><code>navigation_model</code></td><td><code>qwenundefined:undefinedb</code></td><td>Décisions de conduite en temps réel (<code>keraunos/brain.py</code>), modèle rapide pour une faible latence</td></tr><tr><td>Planning</td><td><code>planning_model</code></td><td><code>qwenundefined:undefinedb</code></td><td>Planification d'itinéraire sur la carte SLAM (<code>keraunos/itinerary.py</code>)</td></tr><tr><td>Vision</td><td><code>vision_model</code></td><td><code>qwenundefined.undefinedvl</code></td><td>Description de photos et mémoire des lieux (<code>keraunos/places.py</code>)</td></tr><tr><td>Parole</td><td><code>speech_model</code></td><td><code>hf.co/ggml-org/whisper-small</code></td><td>Transcription audio (<code>keraunos/speech.py</code>, <code>SpeechTranscriber</code>)</td></tr><tr><td>Général</td><td><code>llm_model</code></td><td><code>qwenundefined:undefinedb</code></td><td>Modèle de repli pour toute autre tâche</td></tr></tbody></table>
+<table>
+<thead><tr><th>Tâche</th><th>Clé</th><th>Modèle par défaut</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td>Navigation</td><td><code>navigation_model</code></td><td><code>qwen3:8b</code></td><td>Décisions de conduite en temps réel (<code>keraunos/brain.py</code>), modèle rapide pour une faible latence</td></tr>
+<tr><td>Planning</td><td><code>planning_model</code></td><td><code>qwen3:14b</code></td><td>Planification d'itinéraire sur la carte SLAM (<code>keraunos/itinerary.py</code>)</td></tr>
+<tr><td>Vision</td><td><code>vision_model</code></td><td><code>qwen2.5vl</code></td><td>Description de photos et mémoire des lieux (<code>keraunos/places.py</code>)</td></tr>
+<tr><td>Parole</td><td><code>speech_model</code></td><td><code>hf.co/ggml-org/whisper-small</code></td><td>Transcription audio (<code>keraunos/speech.py</code>, <code>SpeechTranscriber</code>)</td></tr>
+<tr><td>Général</td><td><code>llm_model</code></td><td><code>qwen3:32b</code></td><td>Modèle de repli pour toute autre tâche</td></tr>
+</tbody></table>
 <p>Le client <code>keraunos/llm.py</code> (<code>OllamaLLM</code>) reçoit le dictionnaire <code>models</code> et expose <code>model_for(task)</code> pour résoudre le modèle d'une tâche, avec repli sur le modèle général. <code>main.py</code> construit ce dictionnaire à partir de <code>parameters.yaml</code> et le transmet au client ainsi qu'au cerveau de navigation. Chaque appel reste sans état : <code>ssh &lt;user&gt;@&lt;host&gt; "docker exec -i keraunos ollama run &lt;modèle&gt;"</code>. Les modèles se téléchargent une fois pour toutes sur Keraunos par <code>docker exec -i keraunos ollama pull &lt;modèle&gt;</code>.</p>
 <hr>
-<h2>undefined. Communication et stockage des données</h2>
+<h2>7. Communication et stockage des données</h2>
 <h3>Contrôle en ligne de commande : SSH</h3>
 <p>SSH (Secure Shell) est le canal de communication principal entre Zeus et Hercule. Ce choix est motivé par la compatibilité, la rapidité et la simplicité du protocole. SSH permet la transmission des commandes de contrôle, le lancement de scripts, la surveillance en temps réel des données et l'automatisation des tâches.</p>
-<p>Configuration : IP de Zeus : [IP caviardée], mot de passe : [CAVIARDÉ]. Connexion depuis un terminal : <code>ssh &lt;utilisateur&gt;@[IP caviardée]</code>.</p>
+<p>Configuration : IP de Zeus : [IP caviardée], mot de passe : [CAVIARDÉ] Connexion depuis un terminal : <code>ssh &lt;utilisateur&gt;@[IP caviardée]</code>.</p>
 <h3>Contrôle graphique à distance : RealVNC</h3>
 <p>RealVNC permet de prendre le contrôle de l'interface graphique de Zeus et Hercule à distance via une connexion réseau. Préinstallé sur Raspbian, il peut être activé rapidement. Il permet le développement à distance, la surveillance des capteurs et la configuration simplifiée. Activation via <code>sudo raspi-config</code>, adresse IP obtenue avec <code>hostname -I</code>.</p>
 <h3>Accès extérieur : tunnel SSH via Serveo</h3>
-<p>Pour accéder à Zeus depuis l'extérieur du réseau local sans configurer le routeur, Serveo crée un tunnel SSH exposant un port local sur une URL publique. Exemple : <code>ssh -R undefined:localhost:undefined serveo.net</code>.</p>
-<h3>Stockage rapide des données : Redis</h3>
-<p>Redis est une base de données en mémoire utilisée par Zeus pour stocker et accéder rapidement aux données des capteurs reçues d'Hercule. Redis stocke les données en mémoire RAM pour un accès extrêmement rapide et offre des structures de données flexibles (listes, ensembles, dictionnaires) pour organiser les données des capteurs et les états des moteurs.</p>
+<p>Pour accéder à Zeus depuis l'extérieur du réseau local sans configurer le routeur, Serveo crée un tunnel SSH exposant un port local sur une URL publique. Exemple : <code>ssh -R 5901:localhost:5901 serveo.net</code>.</p>
+<h3>Stockage des données : base SQLite embarquée</h3>
+<p>Toutes les mesures de Zeus sont stockées dans une base SQLite embarquée (<code>data/zeus.db</code>), écrite par <code>capteurs/sqlite_storage.py</code> (fonctions <code>init_db</code>, <code>save_measurement</code>, <code>latest_measurements</code>, ...). Chaque mesure est une ligne de la table <code>sensors</code> (capteur, type, valeur, unité, horodatage), lue ensuite par l'interface web (<code>web/server.py</code> : <code>/api/sensors</code>, <code>/api/scan</code>, <code>/api/pose</code>, <code>/api/map</code>, voir 10.1). SQLite remplace l'ancien stockage en mémoire de type Redis : aucune dépendance externe, un seul fichier, des requêtes simples, et la simulation (<code>simulation/robot_sim.py</code>) journalise dans la même base avec les mêmes noms, types et formats de lignes que <code>main.py</code>.</p>
 <hr>
-<h2>undefined. Fonctionnalités avancées</h2>
-<h3>undefined.undefined Navigation autonome</h3>
-<p>La navigation autonome utilise les données des quatre capteurs ultrasoniques pour détecter les obstacles et ajuster la trajectoire. L'algorithme de navigation est basé sur l'évitement d'obstacles (changement de direction si un obstacle est détecté à proximité) et une cartographie basique (enregistrement des distances mesurées).</p>
-<h3>undefined.undefined Interaction vocale</h3>
-<p>Zeus interagit avec les utilisateurs via la voix grâce à la bibliothèque Vosk (reconnaissance vocale hors ligne) pour la compréhension des commandes ("avance", "tourne à droite", "arrête-toi") et la synthèse vocale pour les réponses. Le pilotage vocal des déplacements est implémenté dans <code>audio/voice_commands.py</code> (voir undefined.undefined.undefined) : grammaire Vosk restreinte aux ordres de mouvement, exécution locale sur les moteurs, refus de « avance » en cas d'obstacle détecté par le sonar frontal, confirmation vocale de l'ordre exécuté, et intégration dans <code>main.py</code> via l'option <code>--voice</code>.</p>
-<h3>undefined.undefined Reconnaissance visuelle</h3>
-<p>La caméra Raspberry Pi permet à Zeus d'analyser son environnement visuellement via OpenCV pour la détection d'objets et la reconnaissance faciale. La détection d'objets sémantiques (personne, chaise, porte) est réalisée en local par YOLOvundefined nano, directement sur le flux de la PiCam (voir undefined.undefined.undefined).</p>
-<h3>undefined.undefined Recharge autonome</h3>
+<h2>8. Fonctionnalités avancées</h2>
+<h3>8.1 Navigation autonome</h3>
+<p>La navigation autonome utilise les données des trois capteurs ultrasoniques (sonar frontal fixe et balayage 360 degrés dos à dos) pour détecter les obstacles et ajuster la trajectoire. L'algorithme de navigation est basé sur l'évitement d'obstacles (changement de direction si un obstacle est détecté à proximité) et une cartographie basique (enregistrement des distances mesurées).</p>
+<h3>8.2 Interaction vocale</h3>
+<p>Zeus interagit avec les utilisateurs via la voix grâce à la bibliothèque Vosk (reconnaissance vocale hors ligne) pour la compréhension des commandes ("avance", "tourne à droite", "arrête-toi") et la synthèse vocale pour les réponses. Le pilotage vocal des déplacements est implémenté dans <code>audio/voice_commands.py</code> (voir 3.1.4) : grammaire Vosk restreinte aux ordres de mouvement, exécution locale sur les moteurs, refus de « avance » en cas d'obstacle détecté par le sonar frontal, confirmation vocale de l'ordre exécuté, et intégration dans <code>main.py</code> via l'option <code>--voice</code>.</p>
+<h3>8.3 Reconnaissance visuelle</h3>
+<p>La caméra Raspberry Pi permet à Zeus d'analyser son environnement visuellement via OpenCV pour la détection d'objets et la reconnaissance faciale. La détection d'objets sémantiques (personne, chaise, porte) est réalisée en local par YOLOv8 nano, directement sur le flux de la PiCam (voir 3.1.3).</p>
+<h3>8.4 Recharge autonome</h3>
 <p>Zeus intègre un système de recharge inductive sans fil, guidé par des balises Bluetooth vers sa borne de recharge.</p>
 <hr>
-<h2>undefined. Structure physique : impression undefinedD (LEGO) et boîte en bois découpée au laser</h2>
-<p>La structure physique d'Zeus combine des composants LEGO, des pièces imprimées en undefinedD et une boîte en bois découpée au laser.</p>
-<h3>undefined.undefined Châssis LEGO</h3>
-<p>Le châssis est construit à partir de plaques LEGO imprimées en undefinedD, offrant une grande flexibilité pour modifier et étendre la structure. Des supports imprimés en undefinedD complètent le système LEGO pour fixer les capteurs et la caméra.</p>
-<h3>undefined.undefined Impression undefinedD</h3>
-<p>L'impression undefinedD est réalisée au FabLab de la ville, un espace collaboratif dédié à la fabrication numérique.</p>
-<p>Les modèles undefinedD sont conçus avec TinkerCAD, convertis en STL pour Cura, puis imprimés en PLA pour sa rigidité et sa légèreté. Pièces imprimées : châssis principal, supports pour capteurs ultrasoniques, bras articulé motorisé pour la PiCam, support de commande moteur, pièces adaptatives LEGO.</p>
-<h3>undefined.undefined Boîte en bois</h3>
-<p>Une boîte en bois découpée au laser abrite Zeus. Conçue avec Boxes.py, en contreplaqué de undefined à undefined mm d'épaisseur, elle offre esthétique, protection et facilité de maintenance.</p>
+<h2>9. Structure physique : impression 3D (LEGO) et boîte en bois découpée au laser</h2>
+<p>La structure physique d'Zeus combine des composants LEGO, des pièces imprimées en 3D et une boîte en bois découpée au laser.</p>
+<h3>9.1 Châssis LEGO</h3>
+<p>Le châssis est construit à partir de plaques LEGO imprimées en 3D, offrant une grande flexibilité pour modifier et étendre la structure. Des supports imprimés en 3D complètent le système LEGO pour fixer les capteurs et la caméra.</p>
+<h4>9.1.1 Tourelle orientable : servo sur châssis, deux ultrasons et PiCam sur le palonnier</h4>
+<p>La tourelle rotative repose sur deux pièces monobloc imprimées en 3D, générées par script et disponibles dans le dossier <code>stl/</code> :</p>
+<ul>
+<li><code>stl/zeus_support_servo_lego_v6.stl</code> : plaque monobloc de 40 x 32 x 6 mm qui fixe le servo moteur Grove (EMAX ES08A, boîtier 23 x 11,5 x 24 mm) sur le châssis LEGO par emboîtement (la v5 reste archivée dans <code>stl/</code>) : sa face inférieure comporte 20 alvéoles carrées de 4,8 x 4,8 mm (profondeur 1,8 mm, grille de 8 mm) qui reçoivent les tenons Ø 4,8 mm des briques LEGO. Deux trous Ø 2,5 mm (entraxe 28 mm) sur le dessus servent à visser le servo par ses oreilles (vis M2), et un trou central Ø 6 mm permet le passage des câbles.</li>
+<li><code>stl/zeus_support_capteurs_palonnier_v7.stl</code> : chapeau de tourelle monobloc (généré par <code>scripts/generer_tour_rotative.js</code>) qui se visse sur le palonnier (bras) du servo par une empreinte cannelée femelle (Ø 5,7 mm à 24 encoches, vis centrale Ø 2,7 mm). Une plaque centrale verticale de 46 x 3 mm porte deux capteurs ultrasoniques HC-SR04 dos à dos, fixés de part et d'autre de la plaque (entraxe 38 mm, à z = 36 mm, une vis M2 par côté serre les deux capteurs), surmontés de la PiCam v2 en partie haute (trous Ø 2,2 mm, entraxe 21 mm, à z = 70 mm, avec fente pour la nappe CSI). La version antérieure <code>v6</code> (deux HC-SR04 superposés à z = 22 et z = 47 mm) reste archivée dans <code>stl/</code>. Cette configuration fait suite à l'issue #13 (deux sonars de balayage dos à dos sur un seul servo).</li>
+<li><code>stl/zeus_support_imu_gy521_v1.stl</code> : support de la centrale inertielle GY-521 (MPU-6050, voir 2.6), généré par <code>scripts/generer_support_imu_gy521.js</code> : plaque 40 x 32 x 6 mm emboîtable sur le châssis LEGO (16 alvéoles 4,8 x 4,8 x 1,8 mm en face basse, grille 8 mm, tenons Ø 4,8 mm) avec un bac ouvert côté +Y (paroi arrière, deux parois latérales à lèvres de rétention, z = 9,2..10 mm) qui reçoit le PCB 21 x 16 mm du GY-521 posé à plat sur la plaque ; le câble I2C sort côté +Y et passe par-dessus le bord de la plaque vers un port I2C de la Base HAT.</li>
+<li><code>stl/zeus_support_dht_v1.stl</code> : support du capteur Grove de température/humidité DHT (DHT11/DHT22, voir 2.4), généré par <code>scripts/generer_support_dht.js</code> : plaque 40 x 32 x 6 mm emboîtable sur le châssis LEGO (16 alvéoles 4,8 x 4,8 x 1,8 mm en face basse, grille 8 mm, tenons Ø 4,8 mm) avec un bac ouvert côté +x (paroi arrière, deux parois latérales à lèvres de rétention, z = 9,2..10 mm) qui reçoit le PCB 40 x 20 mm du module DHT posé à plat sur la plaque ; l'extrémité +x du PCB dépasse de 1,5 mm du bord de la plaque et le câble Grove sort côté +x vers le port D26 de la Base HAT.</li>
+</ul>
+<p><em>[image « Support servo monobloc v5 : emboîtement LEGO » non incluse dans la version publique]</em></p>
+<p><em>[image « Support capteurs monobloc v7 : deux HC-SR04 dos à dos surmontés de la PiCam » non incluse dans la version publique]</em></p>
+<p><em>[image « Support IMU GY-521 v1 : emboîtement LEGO » non incluse dans la version publique]</em></p>
+<p><em>[image « Support DHT v1 : emboîtement LEGO » non incluse dans la version publique]</em></p>
+<p>La tourelle est actionnée par le pilote <code>servos/grove_servo.py</code> (classe <code>GroveServo</code> : servo Grove sur la broche BCM 12, PWM0 à 50 Hz, rapport cyclique 2,5-12,5 % pour 0-180 degrés, section <code>servos.servo1</code> de <code>parameters.yaml</code>). La boucle de balayage de <code>main.py</code> (section <code>scan:</code> de <code>parameters.yaml</code>) fait tourner le servo de 0 à 180 degrés par pas de 10 degrés (temps de stabilisation <code>dwell_s</code> = 0,4 s) : à chaque angle <code>a</code>, le sonar avant (<code>scan_range</code>, port D24) mesure dans la direction <code>a</code> et le sonar arrière (<code>scan2_range</code>, port D22, monté dos à dos) mesure à <code>a + 180 degrés</code>, de sorte qu'un seul balayage de 0-180 degrés couvre les 360 degrés. Chaque mesure est journalisée dans SQLite sous la forme <code>angle:&lt;a&gt; pose:&lt;x&gt;,&lt;y&gt;,&lt;theta&gt;</code> (pose embarquée pour le SLAM), et le radar 360° du tableau de bord en est déduit (voir 10.1).</p>
+<h3>9.2 Impression 3D</h3>
+<p>L'impression 3D est réalisée au FabLab de la ville, un espace collaboratif dédié à la fabrication numérique.</p>
+<p>Les modèles 3D sont conçus avec TinkerCAD, convertis en STL pour Cura, puis imprimés en PLA pour sa rigidité et sa légèreté. Pièces imprimées : châssis principal, supports pour capteurs ultrasoniques, bras articulé motorisé pour la PiCam, support de commande moteur, pièces adaptatives LEGO.</p>
+<h3>9.3 Boîte en bois</h3>
+<p>Une boîte en bois découpée au laser abrite Zeus. Conçue avec Boxes.py, en contreplaqué de 3 à 6 mm d'épaisseur, elle offre esthétique, protection et facilité de maintenance.</p>
 <hr>
-<h2>undefined. Tableau de bord : application web Dash</h2>
+<h2>10. Tableau de bord : application web Dash</h2>
 <p>L'application web Dash est utilisée pour créer un tableau de bord permettant de visualiser les données des capteurs en temps réel, de surveiller l'état du robot (batteries, état système) et de contrôler manuellement les mouvements du robot via l'interface web. Cette interface web est hébergée sur Zeus lui-même (paquet web/, tableau de bord Dash capteurs/sensor_dashboard.py qui trace les mesures des capteurs en temps réel, flux MJPEG de la PiCam via le paquet vision/) ; Keraunos n'expose aucune interface web et n'est joignable que par SSH.</p>
+<h3>10.1 Interface web Zeus : radar 360° orienté (N/E/S/O) de la tourelle, carte SLAM en construction et flux PiCam</h3>
+<p>En complément du tableau de bord Dash, le paquet <code>web/</code> fournit une interface web légère hébergée sur Zeus lui-même : <code>python3 -m web.server</code> démarre un serveur HTTP (port <code>ports.web_server</code>, 8080) qui sert la page <code>web/index.html</code> et quatre API JSON lues dans la base SQLite <code>data/zeus.db</code> :</p>
+<ul>
+<li><code>/api/scan</code> : dernier balayage de la tourelle. Pour chaque sonar de balayage (<code>scan_range</code> sur D24 et <code>scan2_range</code> sur D22, montés dos à dos sur le servo) et chaque angle, la mesure la plus récente est retenue ; l'angle servo stocké <code>a</code> est converti dans le repère du robot (angle = <code>(a - 90) mod 360</code>, 0° = avant, sens horaire) et, lorsque la mesure embarque la pose au moment du balayage (type <code>angle:&lt;a&gt; pose:&lt;x&gt;,&lt;y&gt;,&lt;theta&gt;</code>), le relèvement absolu du rayon est calculé comme dans <code>slam/mapper.py</code> : <code>bearing = (angle - theta) mod 360</code> (0° = nord = cap initial, sens horaire). La réponse JSON contient la portée maximale (350 cm), l'horodatage du balayage et, par sonar, la liste des points <code>{angle, bearing, cm}</code> ;</li>
+<li><code>/api/pose</code> : dernière pose journalisée par <code>main.py</code> (environ une fois par seconde dans la boucle de conduite, en plus du <code>pose:</code> embarqué dans chaque mesure de balayage) : <code>{x, y, theta, ts}</code> ;</li>
+<li><code>/api/sensors</code> : dernières valeurs de tous les capteurs (table <code>sensors</code>) ;</li>
+<li><code>/api/map</code> : carte SLAM en construction. Le serveur conserve un <code>ScanMapper</code> (<code>slam/mapper.py</code>) en mémoire et ne fusionne à chaque appel que les mesures de balayage dont l'identifiant de ligne est supérieur au dernier identifiant consommé (les identifiants sont utilisés plutôt que les horodatages, qui sont en secondes entières), de sorte que la grille d'occupation grandit en direct pendant que <code>main.py</code> tourne. La réponse contient la géométrie de la grille (<code>n</code>, <code>res</code>, <code>origin</code>, <code>size_m</code>), les probabilités d'occupation quantifiées sur un octet par cellule (<code>cells</code>, base64, ordre ligne-major <code>grid[cy, cx]</code>), le nombre de rayons déjà versés (<code>rays</code>), le nombre de rayons ajoutés par cet appel (<code>new_rays</code>), la pose courante et l'horodatage de la réponse.</li>
+</ul>
+<p>La page <code>index.html</code> affiche alors, sans aucune dépendance externe : un radar 360° orienté dessiné sur un canvas (grille polaire de 50 à 350 cm, courbe et points par sonar, rafraîchi toutes les 500 ms). Le radar tourne avec l'orientation de Zeus : le repère (points cardinaux N/E/S/O et graduations) pivote du cap <code>theta</code> lu via <code>/api/pose</code>, de sorte que l'avant du robot reste en haut du radar (triangle vert au centre) tandis que N/E/S/O indiquent les directions absolues ; le cap courant est affiché en degrés avec sa direction cardinale (N, NE, E, SE, S, SO, O, NO). La page affiche aussi une carte SLAM en construction, redessinée toutes les 2 s à partir de <code>/api/map</code> : les cellules occupées (probabilité &gt; 0,65) apparaissent en clair, les cellules libres (&lt; 0,35) en sombre et les inconnues en fond, avec le nord en haut, l'est à droite, un cercle à l'origine (pose de départ) et un triangle vert pour la pose courante. La page affiche enfin le flux MJPEG de la PiCam servi par <code>vision/stream_video.py</code> (port <code>ports.stream_video</code> 8000, chemin <code>/stream.mjpg</code>, URL construite dynamiquement d'après l'hôte d'accès), et les dernières distances de chaque capteur sous forme de cartes rafraîchies chaque seconde. L'en-tête renvoie vers le tableau de bord Dash (8050), la reconnaissance faciale (8001) et la détection d'objets (8002).</p>
+<h3>10.2 Test complet sans matériel : simulation 2D avec interface graphique</h3>
+<p>Le paquet <code>simulation/</code> fait tourner le vrai code de pilotage de Zeus contre un monde 2D simulé, sans aucun matériel : <code>python3 -m simulation.run_sim</code> ouvre une interface graphique sur <code>http://localhost:8080/</code> (options <code>--coverage</code>, <code>--headless</code>, <code>--world</code>, <code>--gallery</code>, <code>--port</code>, <code>--dwell</code>, <code>--seed</code>). Les décisions de conduite (<code>navigation/random_walk.py</code>, ou boustrophedon avec <code>--coverage</code>) actionnent des moteurs simulés, la pose est suivie par le vrai <code>slam/pose.py</code> (odométrie + gyroscope simulé + fusion Hall), et les sonars balayent le monde par lancer de rayons en journalisant dans SQLite exactement les mêmes lignes que <code>main.py</code> : l'API web (<code>/api/scan</code>, <code>/api/pose</code>, <code>/api/sensors</code>, <code>/api/map</code>) et le SLAM fonctionnent donc sans modification. <code>simulation/server_sim.py</code> ajoute des endpoints propres au simulateur (<code>/api/world</code> vérité terrain, <code>/api/camera</code> panorama de profondeur SVG, galerie de photos avec test de reconnaissance, console SSH/Docker simulée vers Keraunos), et un éditeur pygame (<code>simulation/editor_pygame.py</code>) permet de dessiner la pièce à la souris. La page <code>/voice</code> de chat vocal y est également servie en mode simulé (moteur simulé, réponses factices de Zeus), ce qui permet de tester toute la chaîne smartphone, STT, LLM, TTS sans le robot (voir 4.4). Voir <code>simulation/README.md</code>.</p>
 <hr>
-<h2>undefined. Perspectives d'amélioration</h2>
-<p>Sont déjà implémentées : l'exploration réactive (undefined.undefined.undefined), la couverture de zone par boustrophedon (undefined.undefined.undefined), le SLAM par grille d'occupation à partir du sonar à balayage (paquet <code>slam/</code>), l'odométrie sans encodeurs (<code>slam/pose.py</code>) avec sa calibration par ultrasons (<code>navigation/calibrate_odometry.py</code>), les modèles Ollama dédiés par tâche sur Keraunos (undefined.undefined), la détection sémantique d'obstacles par YOLOvundefined nano (undefined.undefined.undefined) avec reconnaissance faciale déclenchée quand une personne est détectée et annonce vocale du nom reconnu (<code>vision/person_face_trigger.py</code> + <code>audio/speaker.py</code>), avec apprentissage des visages hors ligne (<code>vision/enroll_faces.py</code>, un sous-dossier par personne -&gt; <code>face_encodings.pkl</code>), le pilotage vocal des déplacements par grammaire Vosk restreinte (<code>audio/voice_commands.py</code>, voir undefined.undefined.undefined), une suite de tests unitaires avec mocks GPIO/IundefinedC (dossier <code>tests/</code>, exécutable via <code>pytest</code> ou <code>python -m unittest</code>) et le linting <code>ruff</code> (configuration dans <code>pyproject.toml</code>, dépendances de développement dans <code>requirements-dev.txt</code>).</p>
+<h2>11. Perspectives d'amélioration</h2>
+<p>Sont déjà implémentées : l'exploration réactive (3.1.1), la couverture de zone par boustrophedon (3.1.2), le SLAM par grille d'occupation à partir du sonar à balayage (paquet <code>slam/</code>), l'odométrie sans encodeurs (<code>slam/pose.py</code>) avec sa calibration par ultrasons (<code>navigation/calibrate_odometry.py</code>) et sa fusion gyroscope MPU-6050 (voir 2.6), les modèles Ollama dédiés par tâche sur Keraunos (6.3), la détection sémantique d'obstacles par YOLOv8 nano (3.1.3) avec reconnaissance faciale déclenchée quand une personne est détectée et annonce vocale du nom reconnu (<code>vision/person_face_trigger.py</code> + <code>audio/speaker.py</code>), avec apprentissage des visages hors ligne (<code>vision/enroll_faces.py</code>, un sous-dossier par personne -&gt; <code>face_encodings.pkl</code>), le pilotage vocal des déplacements par grammaire Vosk restreinte (<code>audio/voice_commands.py</code>, voir 3.1.4), une suite de tests unitaires avec mocks GPIO/I2C (dossier <code>tests/</code>, exécutable via <code>pytest</code> ou <code>python -m unittest</code>) et le linting <code>ruff</code> (configuration dans <code>pyproject.toml</code>, dépendances de développement dans <code>requirements-dev.txt</code>). S'y ajoutent le capteur à effet Hall et son odomètre sans encodeur (2.8), le capteur de niveau sonore avec alerte vocale (2.9), la tourelle à balayage 360° par deux sonars dos à dos (9.1.1 et 10.1), le chat vocal depuis le smartphone (4.4) et la simulation 2D complète sans matériel avec interface graphique (10.2).</p>
 <p>Perspectives restantes :</p>
 <ul>
 <li><strong>Navigation plus précise</strong> : intégrer un capteur LIDAR pour une cartographie plus précise que le sonar à balayage.</li>
-<li><strong>SLAM avancé</strong> : corriger la dérive de l'odométrie par recalage sur la carte (loop closure), par exemple en ajoutant une centrale inertielle MPUundefined (accéléromètre et gyroscope) sur le bus IundefinedC.</li>
+<li><strong>SLAM avancé</strong> : corriger la dérive de l'odométrie par recalage sur la carte (loop closure), la centrale inertielle MPU6050 (voir 2.6) corrige déjà partiellement cette dérive côté cap.</li>
 <li><strong>Amélioration de la reconnaissance faciale</strong> : entraîner un modèle plus performant.</li>
 <li><strong>Apprentissage par renforcement</strong> : permettre à Zeus d'apprendre de ses interactions avec l'environnement.</li>
 <li><strong>Fusion des données des capteurs</strong> : combiner les données des capteurs, les instructions de l'utilisateur et des règles prédéfinies pour améliorer la précision des détections.</li>
@@ -375,8 +536,8 @@ deactivate</code></pre>
 <p>Le projet Zeus est une plateforme robotique ambitieuse qui démontre les possibilités offertes par les technologies open-source et les algorithmes modernes. En combinant une architecture modulaire, des fonctionnalités avancées et des choix techniques judicieux, Zeus représente une base solide pour l'exploration de concepts de robotique autonome et interactive.</p>
 <hr>
 <h2>Photos du robot Zeus</h2>
-<p><em>[Image « Carte pilote moteur » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p><em>[Image « Microphone » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
-<p><em>[Image « Capteur ultrasonique » retirée de la version publique (disponible dans le dépôt privé)]</em></p>
+<p><em>[image « Carte pilote moteur » non incluse dans la version publique]</em></p>
+<p><em>[image « Microphone » non incluse dans la version publique]</em></p>
+<p><em>[image « Capteur ultrasonique » non incluse dans la version publique]</em></p>
 </body>
 </html>
